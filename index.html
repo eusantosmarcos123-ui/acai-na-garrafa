@@ -8,7 +8,28 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@latest">
+    // Mobile Navigation Drawer Toggle
+    const navToggle = document.getElementById('mobileNavToggle');
+    const navMenu = document.getElementById('mobileDropdownMenu');
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        navMenu.classList.toggle('active');
+        if (window.lucide) lucide.createIcons();
+      });
+      document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+          navMenu.classList.remove('active');
+        }
+      });
+      navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+        });
+      });
+    }
+  </script>
   <style>
     :root {
       --primary: #4A0E4E;
@@ -47,12 +68,11 @@
       line-height: 1.6;
     }
 
-    h1, h2, h3, h4, .brand-font {
+    h1, h2, h3, h4, h5, .brand-font {
       font-family: 'Outfit', sans-serif;
       letter-spacing: -0.02em;
     }
 
-    /* Container */
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -74,99 +94,265 @@
       gap: 10px;
     }
 
-    .db-status-pill {
-      background: rgba(0, 229, 153, 0.15);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      padding: 2px 10px;
-      border-radius: var(--radius-full);
-      font-size: 0.75rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-left: 10px;
-    }
-
-    /* Header Nav */
+        /* Header Nav Redesign - Modern Luxury & High Density */
     header {
       position: sticky;
       top: 0;
-      background: rgba(18, 3, 20, 0.92);
-      backdrop-filter: blur(14px);
-      z-index: 100;
-      border-bottom: 1px solid rgba(68, 26, 78, 0.5);
+      background: rgba(14, 2, 18, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      transition: all 0.3s ease;
     }
     .nav-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 16px 0;
+      padding: 12px 0;
+      gap: 16px;
+      position: relative;
     }
-    .logo {
-      display: flex;
+    
+    /* Brand Logo Area */
+    .nav-brand, .logo {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: #FFF;
+      gap: 12px;
       text-decoration: none;
+      flex-shrink: 0;
     }
-    .logo-badge {
-      background: linear-gradient(135deg, var(--accent), #0099ff);
-      color: #000;
-      font-size: 0.75rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      text-transform: uppercase;
+    .brand-logo-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
     }
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-      align-items: center;
+    .brand-logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      object-fit: cover;
+      box-shadow: 0 0 16px rgba(0, 229, 153, 0.45);
+      display: block;
     }
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover {
-      color: var(--accent);
-    }
-    .btn-nav {
+    .brand-status-dot {
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 11px;
+      height: 11px;
       background: var(--accent);
-      color: #052115;
-      font-weight: 700;
-      padding: 10px 20px;
-      border-radius: var(--radius-full);
-      text-decoration: none;
+      border: 2px solid #0e0212;
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse-dot 2s infinite ease-in-out;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.75; }
+    }
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+    .brand-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.8px;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+    .brand-meta-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.9rem;
+    }
+    .brand-pill-badge, .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 229, 153, 0.15);
+      border: 1px solid rgba(0, 229, 153, 0.45);
+      color: var(--accent);
+      padding: 1px 8px;
+      border-radius: 9999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+    .brand-subline {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Floating Center Navigation Bar */
+    .nav-menu-bar, .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 5px 8px;
+      border-radius: 9999px;
+      list-style: none;
+      backdrop-filter: blur(12px);
+      margin: 0;
+    }
+    .nav-menu-bar li, .nav-links li {
+      display: flex;
+    }
+    .nav-link-item, .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid transparent;
+    }
+    .nav-link-item:hover, .nav-links a:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+    .nav-link-featured {
+      color: var(--accent) !important;
+      background: rgba(0, 229, 153, 0.12) !important;
+      border-color: rgba(0, 229, 153, 0.3) !important;
+    }
+    .nav-link-featured:hover {
+      background: rgba(0, 229, 153, 0.22) !important;
+      box-shadow: 0 0 16px rgba(0, 229, 153, 0.35);
+      color: #FFFFFF !important;
+    }
+
+    /* Right Navigation Actions */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .nav-cta-btn, .btn-nav {
+      background: linear-gradient(135deg, #00e599 0%, #00b377 100%);
+      color: #042014;
+      font-weight: 800;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 18px rgba(0, 229, 153, 0.38);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-cta-btn:hover, .btn-nav:hover {
+      background: linear-gradient(135deg, #26ffb4 0%, #00e599 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 26px rgba(0, 229, 153, 0.6);
+      color: #02160d;
+    }
+    .mobile-toggle-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #FFF;
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
       transition: all 0.2s;
     }
-    .btn-nav:hover {
-      background: #33ffb5;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 18px var(--accent-glow);
+    .mobile-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Mobile Nav Dropdown */
+    .mobile-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(16, 2, 20, 0.98);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      padding: 16px 20px 24px;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 999;
+    }
+    .mobile-dropdown-menu.active {
+      display: flex;
+    }
+    .mobile-link-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+    }
+    .mobile-link-item:hover, .mobile-link-item:active {
+      background: rgba(0, 229, 153, 0.12);
+      border-color: rgba(0, 229, 153, 0.3);
+      color: var(--accent);
+    }
+    .mobile-link-featured {
+      color: var(--accent) !important;
+      border-color: rgba(0, 229, 153, 0.4);
+      background: rgba(0, 229, 153, 0.08);
+    }
+    .mobile-cta-btn {
+      width: 100%;
+      justify-content: center;
+      margin-top: 6px;
+      padding: 14px;
     }
 
     /* Hero Section */
     .hero {
       position: relative;
-      padding: 80px 0 100px;
-      background: radial-gradient(circle at 75% 30%, rgba(108, 29, 114, 0.35) 0%, transparent 60%);
+      padding: 70px 0 90px;
+      background: radial-gradient(circle at 75% 30%, rgba(108, 29, 114, 0.4) 0%, transparent 60%);
       overflow: hidden;
     }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       align-items: center;
-      gap: 60px;
+      gap: 50px;
     }
     .hero-content .tagline {
       display: inline-flex;
@@ -179,10 +365,10 @@
       border-radius: var(--radius-full);
       font-size: 0.85rem;
       font-weight: 700;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .hero-content h1 {
-      font-size: 3.4rem;
+      font-size: 3.3rem;
       line-height: 1.12;
       margin-bottom: 20px;
       font-weight: 900;
@@ -193,9 +379,9 @@
       -webkit-text-fill-color: transparent;
     }
     .hero-content p {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--text-muted);
-      margin-bottom: 36px;
+      margin-bottom: 32px;
       max-width: 540px;
     }
     .hero-actions {
@@ -203,16 +389,16 @@
       gap: 16px;
       align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
     .btn-primary {
       background: var(--accent);
       color: #042517;
       font-weight: 800;
-      padding: 16px 32px;
+      padding: 15px 30px;
       border-radius: var(--radius-full);
       text-decoration: none;
-      font-size: 1.05rem;
+      font-size: 1rem;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -230,7 +416,7 @@
       background: rgba(255, 255, 255, 0.08);
       color: #FFF;
       font-weight: 600;
-      padding: 16px 28px;
+      padding: 15px 26px;
       border-radius: var(--radius-full);
       text-decoration: none;
       display: inline-flex;
@@ -245,14 +431,15 @@
     }
     .trust-badges {
       display: flex;
-      gap: 24px;
+      gap: 22px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 24px;
+      padding-top: 22px;
+      flex-wrap: wrap;
     }
     .trust-item {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       font-size: 0.85rem;
       color: var(--text-muted);
     }
@@ -269,8 +456,8 @@
     }
     .bottle-stage {
       position: relative;
-      width: 320px;
-      height: 440px;
+      width: 310px;
+      height: 420px;
       background: linear-gradient(180deg, rgba(68, 26, 78, 0.6) 0%, rgba(30, 7, 34, 0.95) 100%);
       border-radius: 40px;
       border: 1px solid rgba(0, 229, 153, 0.3);
@@ -283,23 +470,23 @@
       padding: 20px;
     }
     .bottle-cap {
-      width: 80px;
-      height: 32px;
+      width: 76px;
+      height: 30px;
       background: #111;
       border-radius: 8px 8px 2px 2px;
       border: 2px solid #555;
       box-shadow: inset 0 2px 5px rgba(255,255,255,0.2);
     }
     .bottle-neck {
-      width: 60px;
-      height: 40px;
+      width: 56px;
+      height: 38px;
       background: rgba(255, 255, 255, 0.05);
       border-left: 2px solid rgba(255,255,255,0.2);
       border-right: 2px solid rgba(255,255,255,0.2);
     }
     .bottle-body {
-      width: 170px;
-      height: 270px;
+      width: 165px;
+      height: 255px;
       background: linear-gradient(135deg, #240026 0%, #3e0442 50%, #150017 100%);
       border-radius: 20px 20px 30px 30px;
       position: relative;
@@ -315,8 +502,7 @@
       position: absolute;
       inset: 0;
       background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3) 1px, transparent 2px),
-                  radial-gradient(circle at 70% 60%, rgba(255,255,255,0.25) 1.5px, transparent 2.5px),
-                  radial-gradient(circle at 40% 80%, rgba(255,255,255,0.2) 1px, transparent 2px);
+                  radial-gradient(circle at 70% 60%, rgba(255,255,255,0.25) 1.5px, transparent 2.5px);
       background-size: 24px 24px;
       opacity: 0.7;
     }
@@ -324,51 +510,49 @@
       z-index: 2;
       background: rgba(18, 3, 20, 0.95);
       border: 1px solid var(--accent);
-      padding: 14px 18px;
+      padding: 12px 16px;
       border-radius: 12px;
       text-align: center;
       width: 82%;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
     }
     .bottle-label h4 {
       color: #FFF;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       letter-spacing: 1px;
-      text-transform: uppercase;
     }
     .bottle-label span {
       display: block;
       color: var(--accent);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       margin-top: 3px;
     }
     .temp-floating-tag {
       position: absolute;
-      bottom: 25px;
+      bottom: 20px;
       right: -15px;
       background: #00E599;
       color: #062b1a;
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: var(--radius-md);
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       box-shadow: 0 10px 25px rgba(0, 229, 153, 0.4);
       animation: float 3s ease-in-out infinite;
     }
     .bpa-floating-tag {
       position: absolute;
-      top: 35px;
+      top: 25px;
       left: -15px;
       background: rgba(40, 12, 46, 0.95);
       border: 1px solid var(--surface-border);
       color: #FFF;
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: var(--radius-md);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -376,13 +560,13 @@
     }
     @keyframes float {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+      50% { transform: translateY(-7px); }
     }
 
     /* Section Headers */
     .section-title {
       text-align: center;
-      margin-bottom: 50px;
+      margin-bottom: 45px;
     }
     .section-title .pill {
       display: inline-block;
@@ -398,20 +582,20 @@
       letter-spacing: 1px;
     }
     .section-title h2 {
-      font-size: 2.5rem;
+      font-size: 2.3rem;
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .section-title p {
       color: var(--text-muted);
-      font-size: 1.05rem;
+      font-size: 1rem;
       max-width: 600px;
       margin: 0 auto;
     }
 
-    /* FILTER BAR (Momentos de Consumo / Objetivos) */
+    /* FILTER BAR */
     .filter-section {
-      padding: 30px 0;
+      padding: 40px 0 20px;
       border-bottom: 1px solid rgba(255,255,255,0.05);
     }
     .filters-wrapper {
@@ -424,11 +608,11 @@
       background: var(--surface-card);
       border: 1px solid var(--surface-border);
       color: var(--text-muted);
-      padding: 10px 22px;
+      padding: 10px 20px;
       border-radius: var(--radius-full);
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       transition: all 0.2s;
       display: flex;
       align-items: center;
@@ -446,12 +630,12 @@
       box-shadow: 0 4px 15px var(--accent-glow);
     }
 
-    /* Vitrine de Produtos (Clean Label Cards) */
+    /* Products Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 26px;
-      margin-top: 40px;
+      margin-top: 36px;
     }
     .product-card {
       background: var(--surface);
@@ -461,10 +645,10 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      transition: transform 0.25s, border-color 0.25s;
     }
     .product-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: rgba(0, 229, 153, 0.4);
       box-shadow: var(--shadow-card);
     }
@@ -481,16 +665,16 @@
       font-weight: 700;
     }
     .product-visual-preview {
-      height: 160px;
+      height: 150px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       position: relative;
     }
     .mini-bottle {
-      width: 70px;
-      height: 140px;
+      width: 68px;
+      height: 135px;
       background: linear-gradient(135deg, #18001a, #3e0642);
       border-radius: 14px 14px 20px 20px;
       border: 2px solid rgba(255,255,255,0.25);
@@ -504,7 +688,7 @@
       content: '';
       position: absolute;
       top: -12px;
-      width: 32px;
+      width: 30px;
       height: 12px;
       background: #111;
       border-radius: 4px 4px 0 0;
@@ -512,7 +696,7 @@
     }
     .mini-bottle-label {
       width: 80%;
-      height: 48px;
+      height: 46px;
       background: rgba(10, 0, 12, 0.95);
       border-left: 3px solid var(--accent);
       border-radius: 4px;
@@ -522,48 +706,62 @@
       font-size: 0.65rem;
       font-weight: 800;
       text-align: center;
-      padding: 2px;
       color: #FFF;
     }
     .product-info h3 {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       margin-bottom: 6px;
     }
     .product-subtitle {
       color: var(--text-muted);
       font-size: 0.85rem;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       min-height: 40px;
     }
-    /* Nutrition Strip */
     .nutrition-strip {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       background: rgba(0, 0, 0, 0.35);
       border-radius: var(--radius-sm);
-      padding: 10px 6px;
-      margin-bottom: 18px;
+      padding: 8px 6px;
+      margin-bottom: 14px;
       text-align: center;
       border: 1px solid rgba(255, 255, 255, 0.05);
     }
     .nutrition-item strong {
       display: block;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: #FFF;
     }
     .nutrition-item span {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--text-dim);
       text-transform: uppercase;
       font-weight: 600;
     }
-    /* Size Selector Toggle */
+    .btn-clean-label-modal {
+      background: none;
+      border: none;
+      color: #df9eff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 14px;
+      text-decoration: underline;
+      padding: 0;
+    }
+    .btn-clean-label-modal:hover {
+      color: var(--accent);
+    }
     .size-selector {
       display: flex;
       background: rgba(255, 255, 255, 0.05);
       border-radius: var(--radius-sm);
       padding: 4px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       gap: 4px;
     }
     .size-btn {
@@ -571,7 +769,7 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       padding: 6px 0;
       border-radius: 6px;
@@ -581,7 +779,6 @@
     .size-btn.active {
       background: var(--primary-light);
       color: #FFF;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
     }
     .product-card-bottom {
       display: flex;
@@ -596,22 +793,21 @@
       flex-direction: column;
     }
     .price-tag .currency {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
     .price-tag .amount {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
       color: #FFF;
-      font-family: 'Outfit', sans-serif;
     }
     .btn-add-slot {
       background: rgba(0, 229, 153, 0.15);
       border: 1px solid var(--accent);
       color: var(--accent);
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: var(--radius-full);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -624,17 +820,16 @@
       color: #062b1a;
     }
 
-    /* CONFIGURADOR DE BOX (Build Your Box) */
+    /* CONFIGURADOR DE BOX */
     .builder-section {
-      padding: 90px 0;
+      padding: 80px 0;
       background: linear-gradient(180deg, var(--dark-bg) 0%, #17041a 50%, var(--dark-bg) 100%);
-      position: relative;
     }
     .builder-card {
       background: var(--surface);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-lg);
-      padding: 36px;
+      padding: 34px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.5);
     }
     .step-badge {
@@ -646,18 +841,17 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
-    /* Steps Selector */
     .pack-type-selector {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin: 20px 0 35px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0 30px;
     }
     .pack-card {
       background: var(--surface-card);
       border: 2px solid var(--surface-border);
       border-radius: var(--radius-md);
-      padding: 18px;
+      padding: 16px;
       cursor: pointer;
       transition: all 0.2s;
       position: relative;
@@ -676,43 +870,43 @@
       right: 14px;
       background: var(--accent);
       color: #062b1a;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: var(--radius-full);
       text-transform: uppercase;
     }
     .pack-card h4 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       margin-bottom: 4px;
     }
     .pack-card p {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
     .pack-card .pack-price-hint {
-      margin-top: 10px;
-      font-size: 0.95rem;
+      margin-top: 8px;
+      font-size: 0.9rem;
       font-weight: 700;
       color: #FFF;
     }
 
-    /* Progress & Slots Visualizer */
+    /* Slots Visualizer */
     .slots-visualizer {
       background: rgba(0, 0, 0, 0.35);
       border: 1px dashed var(--surface-border);
       border-radius: var(--radius-md);
-      padding: 24px;
-      margin-bottom: 30px;
+      padding: 22px;
+      margin-bottom: 28px;
     }
     .slots-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .slots-title {
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 700;
     }
     .slots-counter {
@@ -725,7 +919,7 @@
       height: 10px;
       border-radius: var(--radius-full);
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .progress-bar-fill {
       height: 100%;
@@ -740,27 +934,27 @@
       border-radius: 6px;
       font-size: 0.85rem;
       color: #ffd270;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
       gap: 8px;
     }
     .slots-container {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       overflow-x: auto;
       padding-bottom: 10px;
     }
     .slot-item {
-      flex: 0 0 90px;
-      height: 120px;
+      flex: 0 0 85px;
+      height: 110px;
       border-radius: 12px;
       border: 2px dashed rgba(255, 255, 255, 0.15);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-dim);
       position: relative;
       background: rgba(255, 255, 255, 0.02);
@@ -774,12 +968,12 @@
     }
     .slot-item .slot-remove {
       position: absolute;
-      top: -6px;
-      right: -6px;
+      top: -5px;
+      right: -5px;
       background: #ff4757;
       color: #FFF;
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -789,28 +983,28 @@
       border: none;
     }
 
-    /* Flavors Incrementor in Builder */
+    /* Flavors Grid in Builder */
     .builder-flavors-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 35px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
     }
     .flavor-pick-row {
       background: var(--surface-card);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
     .flavor-meta h5 {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       margin-bottom: 2px;
     }
     .flavor-meta span {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
     }
     .qty-controls {
@@ -819,8 +1013,8 @@
       gap: 8px;
     }
     .qty-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--surface-border);
@@ -837,26 +1031,22 @@
       color: #062b1a;
       border-color: var(--accent);
     }
-    .qty-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
     .qty-display {
       font-weight: 800;
       min-width: 20px;
       text-align: center;
     }
 
-    /* Checkout & Summary Floating/Inline */
+    /* Summary */
     .builder-summary {
       background: rgba(0, 0, 0, 0.4);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 18px;
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .summary-prices .subtotal {
@@ -864,10 +1054,9 @@
       color: var(--text-muted);
     }
     .summary-prices .total-val {
-      font-size: 1.8rem;
+      font-size: 1.7rem;
       font-weight: 900;
       color: #FFF;
-      font-family: 'Outfit', sans-serif;
     }
     .summary-prices .discount-pill {
       display: inline-block;
@@ -880,140 +1069,295 @@
       margin-left: 8px;
     }
 
-    /* COLD CHAIN LOGÍSTICA EXPLICADA */
-    .cold-chain-section {
+    /* SEÇÃO 2: OS 3 PILARES VISUAIS DE CONSERVAÇÃO E RITUAL */
+    .rituals-section {
+      padding: 70px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--surface-border);
+      border-bottom: 1px solid var(--surface-border);
+    }
+    .rituals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+    .ritual-card {
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+    }
+    .ritual-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(0, 229, 153, 0.1);
+      border: 1px solid rgba(0, 229, 153, 0.25);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .ritual-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+    .ritual-card ul {
+      list-style: none;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .ritual-card ul li {
+      margin-bottom: 10px;
+      position: relative;
+      padding-left: 20px;
+    }
+    .ritual-card ul li::before {
+      content: '✔';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .micro-tip {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed var(--surface-border);
+      font-size: 0.8rem;
+      color: #df9eff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* SEÇÃO 3.1: CLUBE DE ASSINATURA */
+    .subscription-section {
       padding: 80px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      background: radial-gradient(circle at 50% 50%, rgba(74, 14, 78, 0.4) 0%, transparent 70%);
+    }
+    .sub-card-container {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: 0 0 35px var(--accent-glow);
+    }
+    .sub-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin: 30px 0;
+    }
+    .sub-step-box {
+      background: var(--surface-card);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+    }
+    .sub-step-box .step-num {
+      width: 30px;
+      height: 30px;
+      background: var(--accent);
+      color: #062b1a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin: 0 auto 12px;
+      font-size: 0.85rem;
+    }
+    .sub-step-box h4 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .sub-step-box p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .sub-perks-bar {
+      display: flex;
+      justify-content: space-around;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .sub-perk {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #FFF;
+    }
+    .sub-perk i {
+      color: var(--accent);
+    }
+
+    /* SEÇÃO LOGÍSTICA COLD CHAIN */
+    .cold-chain-section {
+      padding: 70px 0;
     }
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 30px;
-      margin-top: 40px;
+      gap: 24px;
+      margin-top: 36px;
     }
     .cold-step {
       background: var(--surface);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-lg);
-      padding: 30px 24px;
+      padding: 26px 20px;
       text-align: center;
       position: relative;
     }
     .step-number {
       position: absolute;
-      top: -16px;
+      top: -14px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--accent);
       color: #062b1a;
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
     .step-icon-wrap {
-      width: 70px;
-      height: 70px;
-      border-radius: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
       background: rgba(108, 29, 114, 0.3);
       border: 1px solid var(--primary-light);
-      margin: 10px auto 20px;
+      margin: 10px auto 16px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--accent);
     }
     .cold-step h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
     }
     .cold-step p {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
-    /* SIMULADOR DE FRETE E PONTOS DE RETIRADA */
-    .shipping-section {
-      padding: 70px 0;
-      background: var(--surface);
+    /* SEÇÃO B2B EXPANDIDA */
+    .b2b-section {
+      padding: 75px 0;
+      background: linear-gradient(135deg, #18031d 0%, #290831 100%);
       border-top: 1px solid var(--surface-border);
-      border-bottom: 1px solid var(--surface-border);
     }
-    .shipping-box {
-      max-width: 800px;
-      margin: 0 auto;
-      background: var(--surface-card);
+    .b2b-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .b2b-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .metric-card {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+    }
+    .metric-card strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--accent);
+      font-family: 'Outfit', sans-serif;
+    }
+    .metric-card span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .b2b-form-card {
+      background: var(--surface);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-lg);
       padding: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
     }
-    .shipping-form {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .shipping-input {
-      flex: 1;
-      background: rgba(0, 0, 0, 0.4);
+
+    /* MODAL CLEAN LABEL TRANSPARÊNCIA */
+    .clean-modal-window {
+      background: var(--surface);
       border: 1px solid var(--surface-border);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      color: #FFF;
-      font-size: 0.95rem;
-      outline: none;
+      border-radius: var(--radius-lg);
+      max-width: 580px;
+      width: 100%;
+      padding: 30px;
+      position: relative;
     }
-    .shipping-input:focus {
-      border-color: var(--accent);
+    .ingredient-breakdown {
+      margin: 20px 0;
     }
-    .btn-calc-frete {
-      background: var(--accent);
-      color: #062b1a;
-      border: none;
-      font-weight: 700;
-      padding: 0 24px;
-      border-radius: var(--radius-md);
-      cursor: pointer;
+    .breakdown-bar {
+      height: 18px;
+      border-radius: 9px;
+      display: flex;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .bar-seg-acai { background: #3e0442; width: 80%; }
+    .bar-seg-fruit { background: #ffb703; width: 15%; }
+    .bar-seg-sweet { background: #00E599; width: 5%; }
+    .breakdown-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+    .clean-badges-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .clean-badge-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.8rem;
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .shipping-results {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-    .shipping-option {
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      background: rgba(255, 255, 255, 0.02);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .shipping-option.highlight {
-      border-color: var(--accent);
-      background: rgba(0, 229, 153, 0.05);
-    }
-    .opt-info h5 {
-      font-size: 0.95rem;
-      margin-bottom: 4px;
-    }
-    .opt-info span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .opt-price {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--accent);
-    }
 
-    /* MODAL DE CHECKOUT WHATSAPP (One-Click WhatsApp Order) */
+    /* MODAL DE CHECKOUT WHATSAPP */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1032,12 +1376,11 @@
       background: var(--surface);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-lg);
-      max-width: 550px;
+      max-width: 540px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       padding: 30px;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
       position: relative;
     }
     .modal-close {
@@ -1049,26 +1392,14 @@
       color: var(--text-muted);
       cursor: pointer;
     }
-    .modal-header {
-      margin-bottom: 24px;
-    }
-    .modal-header h3 {
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-      color: #FFF;
-    }
-    .modal-header p {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .form-group label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text-muted);
     }
     .form-control {
@@ -1085,18 +1416,18 @@
       border-color: var(--accent);
     }
     .order-preview-box {
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.35);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-sm);
-      padding: 14px;
-      margin-bottom: 20px;
-      font-size: 0.85rem;
+      padding: 12px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
     }
     .order-preview-box pre {
       white-space: pre-wrap;
       font-family: monospace;
       color: #7df0bd;
-      line-height: 1.4;
+      line-height: 1.35;
     }
     .btn-whatsapp-send {
       background: #25D366;
@@ -1104,7 +1435,7 @@
       font-weight: 800;
       font-size: 1rem;
       width: 100%;
-      padding: 16px;
+      padding: 15px;
       border-radius: var(--radius-full);
       border: none;
       cursor: pointer;
@@ -1119,7 +1450,7 @@
       box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
     }
 
-    /* Rodapé */
+    /* Footer */
     footer {
       background: #0d010e;
       border-top: 1px solid var(--surface-border);
@@ -1129,19 +1460,19 @@
     .footer-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1.5fr;
-      gap: 40px;
+      gap: 36px;
       margin-bottom: 40px;
     }
     .footer-col h5 {
       font-size: 1rem;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       color: #FFF;
     }
     .footer-col ul {
       list-style: none;
     }
     .footer-col ul li {
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .footer-col ul li a {
       color: var(--text-muted);
@@ -1161,44 +1492,20 @@
 
     /* Responsividade */
     @media (max-width: 900px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 40px;
-      }
-      .hero-content p {
-        margin: 0 auto 30px;
-      }
-      .hero-actions {
-        justify-content: center;
-      }
-      .trust-badges {
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-      .pack-type-selector {
-        grid-template-columns: 1fr;
-      }
-      .steps-grid {
-        grid-template-columns: 1fr;
-      }
-      .shipping-results {
-        grid-template-columns: 1fr;
-      }
-      .footer-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+      .hero-content p { margin: 0 auto 30px; }
+      .hero-actions, .trust-badges { justify-content: center; }
+      .pack-type-selector, .rituals-grid, .steps-grid, .sub-steps-grid, .b2b-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 1050px) {
+      .nav-menu-bar, .nav-links { display: none !important; }
+      .mobile-toggle-btn { display: inline-flex !important; }
+      .brand-subline { display: none; }
     }
     @media (max-width: 600px) {
-      .nav-links {
-        display: none;
-      }
-      .hero-content h1 {
-        font-size: 2.4rem;
-      }
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero-content h1 { font-size: 2.3rem; }
+      .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1208,26 +1515,69 @@
   <div class="cold-chain-banner">
     <i data-lucide="snowflake" style="width: 16px; height: 16px;"></i>
     <span>LOGÍSTICA TÉRMICA DIRETA: Entregue congelado a -4°C em bolsas isotérmicas seladas</span>
-    <span class="db-status-pill"><i data-lucide="database" style="width: 12px; height: 12px;"></i> SQLite Conectado</span>
   </div>
 
-  <!-- Header -->
+    <!-- Header -->
   <header>
     <div class="container nav-inner">
-      <a href="#" class="logo">
-        <span>🍇 AÇAÍ NA GARRAFA</span>
-        <span class="logo-badge">Puro & Gelado</span>
+      <a href="#" class="nav-brand">
+        <div class="brand-logo-wrap">
+          <img src="logo-premium-nova.jpg" alt="Logo Açaí na Garrafa" class="brand-logo-img">
+          <span class="brand-status-dot" title="Cadeia fria ativa -4°C"></span>
+        </div>
+        <div class="brand-title-group">
+          <div class="brand-name">AÇAÍ NA GARRAFA</div>
+          <div class="brand-meta-row">
+            <span class="brand-pill-badge">PURO &amp; GELADO</span>
+            <span class="brand-subline">Ultra Fresh • D2C</span>
+          </div>
+        </div>
       </a>
-      <ul class="nav-links">
-        <li><a href="#vitrine">Blends</a></li>
-        <li><a href="#configurador">Montar Pack</a></li>
-        <li><a href="#logistica">Como Chega Gelado?</a></li>
-        <li><a href="#frete">Simular Frete</a></li>
-        <li><a href="#revenda" style="color: #df9eff;">Seja Revendedor B2B</a></li>
+
+      <ul class="nav-menu-bar">
+        <li><a href="#vitrine" class="nav-link-item">Blends</a></li>
+        <li><a href="#configurador" class="nav-link-item">Monte seu Box</a></li>
+        <li><a href="#rituais" class="nav-link-item">Conservação &amp; Ritual</a></li>
+        <li><a href="#assinatura" class="nav-link-item nav-link-featured"><i data-lucide="sparkles" style="width: 13px; height: 13px;"></i> Clube VIP</a></li>
+        <li><a href="#b2b" class="nav-link-item">Atacado B2B</a></li>
       </ul>
-      <a href="#configurador" class="btn-nav">
+
+      <div class="nav-actions">
+        <a href="#configurador" class="nav-cta-btn">
+          <i data-lucide="shopping-bag" style="width: 17px; height: 17px;"></i>
+          <span>Montar Kit</span>
+        </a>
+        <button class="mobile-toggle-btn" id="mobileNavToggle" aria-label="Abrir Menu">
+          <i data-lucide="menu" style="width: 22px; height: 22px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-dropdown-menu" id="mobileDropdownMenu">
+      <a href="#vitrine" class="mobile-link-item">
+        <span>Blends Artesanais</span>
+        <i data-lucide="chevron-right" style="width: 16px; height: 16px; opacity: 0.6;"></i>
+      </a>
+      <a href="#configurador" class="mobile-link-item">
+        <span>Monte seu Box</span>
+        <i data-lucide="chevron-right" style="width: 16px; height: 16px; opacity: 0.6;"></i>
+      </a>
+      <a href="#rituais" class="mobile-link-item">
+        <span>Conservação &amp; Ritual</span>
+        <i data-lucide="chevron-right" style="width: 16px; height: 16px; opacity: 0.6;"></i>
+      </a>
+      <a href="#assinatura" class="mobile-link-item mobile-link-featured">
+        <span style="display: flex; align-items: center; gap: 6px;"><i data-lucide="sparkles" style="width: 15px; height: 15px;"></i> Clube de Assinatura</span>
+        <i data-lucide="chevron-right" style="width: 16px; height: 16px; opacity: 0.8;"></i>
+      </a>
+      <a href="#b2b" class="mobile-link-item">
+        <span>Para Empresas / B2B</span>
+        <i data-lucide="chevron-right" style="width: 16px; height: 16px; opacity: 0.6;"></i>
+      </a>
+      <a href="#configurador" class="nav-cta-btn mobile-cta-btn">
         <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i>
-        <span>Montar Kit</span>
+        <span>Montar Kit Agora</span>
       </a>
     </div>
   </header>
@@ -1241,16 +1591,16 @@
           <span>Açaí Especial D2C | Sem Xarope Industrial</span>
         </div>
         <h1>Praticidade, energia real e a máxima pureza do <span>açaí na garrafa.</span></h1>
-        <p>Batido fresco da fruta, livre de conservantes químicos e envasado em garrafas ergonômicas prontas para beber ou levar no treino. Chega trincando de gelado na sua porta.</p>
+        <p>Sem xaropes industriais, batido fresco e entregue trincando de gelado na sua porta ou ponto de retirada. Zero perda de tempo, pronto para beber.</p>
         
         <div class="hero-actions">
           <a href="#configurador" class="btn-primary">
-            <span>Montar Meu Pack Personalizado</span>
+            <span>Montar Meu Pack de Garrafas</span>
             <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
           </a>
           <a href="#vitrine" class="btn-secondary">
             <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
-            <span>Ver os 4 Blends</span>
+            <span>Conhecer os 4 Blends</span>
           </a>
         </div>
 
@@ -1265,7 +1615,7 @@
           </div>
           <div class="trust-item">
             <i data-lucide="thermometer-snowflake" style="width: 18px; height: 18px;"></i>
-            <span>Cadeia Fria Garantida</span>
+            <span>Entrega Térmica Garantida</span>
           </div>
         </div>
       </div>
@@ -1275,7 +1625,7 @@
         <div class="bottle-stage">
           <div class="bpa-floating-tag">
             <i data-lucide="leaf" style="width: 14px; height: 14px; color: var(--accent);"></i>
-            Clean Label (Sem aditivos)
+            Clean Label (Sem conservantes)
           </div>
 
           <div class="bottle-cap"></div>
@@ -1298,15 +1648,16 @@
     </div>
   </section>
 
-  <!-- Filtro por Momento de Consumo / Objetivo -->
+  <!-- SEÇÃO VITRINE (SELETOR POR OBJETIVO & FRONT-OF-PACK) -->
   <section class="filter-section" id="vitrine">
     <div class="container">
       <div class="section-title">
-        <span class="pill">Navegação por Objetivo</span>
-        <h2>Escolha pelo seu Momento do Dia</h2>
-        <p>Não é só açaí. É a nutrição exata para cada objetivo: mais energia, treino pesado ou lanche refrescante sem culpa.</p>
+        <span class="pill">Catálogo Limpo</span>
+        <h2>Conheça os Nossos Blends</h2>
+        <p>Nutrição inteligente formulada para o seu ritmo: performance atlética, pureza zero açúcar ou lanche refrescante.</p>
       </div>
 
+      <!-- Barra de Filtros Inteligentes -->
       <div class="filters-wrapper">
         <button class="filter-btn active" onclick="filterCategory('all', this)">
           <i data-lucide="grid" style="width: 16px; height: 16px;"></i> Todos os Blends
@@ -1318,13 +1669,196 @@
           <i data-lucide="feather" style="width: 16px; height: 16px;"></i> 🍃 Zero Açúcar (Clean Label)
         </button>
         <button class="filter-btn" onclick="filterCategory('casual', this)">
-          <i data-lucide="smile" style="width: 16px; height: 16px;"></i> 🍓 Lanche & Refrescância
+          <i data-lucide="smile" style="width: 16px; height: 16px;"></i> 🍓 Lanche Prático
         </button>
       </div>
 
-      <!-- Vitrine Grid de Blends (Carregados via API SQLite) -->
+      <!-- Grid de Blends -->
       <div class="products-grid" id="productGrid">
-        <!-- Renderizado dinamicamente via SQLite /api/produtos -->
+        <!-- Blend 1: Tradicional -->
+        <div class="product-card" data-category="casual">
+          <span class="card-badge">Refrescante & Sabor</span>
+          <div class="product-visual-preview">
+            <div class="mini-bottle">
+              <div class="mini-bottle-label">TRADICIONAL<br>+ BANANA</div>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3>Tradicional (Energia & Sabor)</h3>
+            <p class="product-subtitle">Batido com banana fresca e toque suave de guaraná natural da Amazônia.</p>
+            
+            <div class="nutrition-strip">
+              <div class="nutrition-item"><strong>185</strong><span>kcal</span></div>
+              <div class="nutrition-item"><strong>3.2g</strong><span>Proteínas</span></div>
+              <div class="nutrition-item"><strong>32g</strong><span>Carbos</span></div>
+            </div>
+
+            <button class="btn-clean-label-modal" onclick="openCleanLabelModal('trad')">
+              <i data-lucide="info" style="width: 14px; height: 14px;"></i> Ver Fórmula Aberta Clean Label
+            </button>
+
+            <div class="size-selector">
+              <button class="size-btn" onclick="selectBottleSize('trad', 300, 14.00, this)">300ml</button>
+              <button class="size-btn active" onclick="selectBottleSize('trad', 500, 18.00, this)">500ml</button>
+              <button class="size-btn" onclick="selectBottleSize('trad', 1000, 32.00, this)">1 Litro</button>
+            </div>
+
+            <div class="product-card-bottom">
+              <div class="price-tag">
+                <span class="currency">Valor unitário</span>
+                <span class="amount" id="price-trad">R$ 18,00</span>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn-primary" onclick="buySingleBottle('Tradicional com Banana', 'trad')" style="padding: 8px 12px; font-size: 0.78rem; border-radius: var(--radius-sm); box-shadow: none;" title="Comprar apenas 1 garrafa">
+                  Comprar 1 un
+                </button>
+                <button class="btn-add-slot" onclick="addFlavorToBox('Tradicional com Banana')">
+                  <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                  <span>Add ao Pack</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blend 2: High Protein -->
+        <div class="product-card" data-category="treino">
+          <span class="card-badge" style="color: #00B4D8; border-color: rgba(0,180,216,0.4); background: rgba(0,180,216,0.15);">25g Proteína</span>
+          <div class="product-visual-preview">
+            <div class="mini-bottle" style="background: linear-gradient(135deg, #100826, #2d1854);">
+              <div class="mini-bottle-label" style="border-color: #00B4D8;">HIGH PROTEIN<br>+ WHEY ISOLADO</div>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3>High Protein (Atleta)</h3>
+            <p class="product-subtitle">Açaí com Whey Protein isolado e pasta de amendoim para suporte e recuperação muscular.</p>
+            
+            <div class="nutrition-strip">
+              <div class="nutrition-item"><strong>280</strong><span>kcal</span></div>
+              <div class="nutrition-item"><strong>25.4g</strong><span>Proteínas</span></div>
+              <div class="nutrition-item"><strong>26g</strong><span>Carbos</span></div>
+            </div>
+
+            <button class="btn-clean-label-modal" onclick="openCleanLabelModal('prot')">
+              <i data-lucide="info" style="width: 14px; height: 14px;"></i> Ver Fórmula Aberta Clean Label
+            </button>
+
+            <div class="size-selector">
+              <button class="size-btn" onclick="selectBottleSize('prot', 300, 18.00, this)">300ml</button>
+              <button class="size-btn active" onclick="selectBottleSize('prot', 500, 24.00, this)">500ml</button>
+              <button class="size-btn" onclick="selectBottleSize('prot', 1000, 42.00, this)">1 Litro</button>
+            </div>
+
+            <div class="product-card-bottom">
+              <div class="price-tag">
+                <span class="currency">Valor unitário</span>
+                <span class="amount" id="price-prot">R$ 24,00</span>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn-primary" onclick="buySingleBottle('High Protein com Whey', 'prot')" style="padding: 8px 12px; font-size: 0.78rem; border-radius: var(--radius-sm); box-shadow: none;" title="Comprar apenas 1 garrafa">
+                  Comprar 1 un
+                </button>
+                <button class="btn-add-slot" onclick="addFlavorToBox('High Protein com Whey')">
+                  <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                  <span>Add ao Pack</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blend 3: Zero Açúcar Clean Label -->
+        <div class="product-card" data-category="zero">
+          <span class="card-badge" style="color: #70E000; border-color: rgba(112,224,0,0.4); background: rgba(112,224,0,0.15);">Zero Açúcar</span>
+          <div class="product-visual-preview">
+            <div class="mini-bottle" style="background: linear-gradient(135deg, #170b04, #2d1808);">
+              <div class="mini-bottle-label" style="border-color: #70E000;">CLEAN LABEL<br>100% PURO</div>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3>Zero Açúcar / Clean Label</h3>
+            <p class="product-subtitle">Polpa pura grossa batida com água mineral e de coco. Adoçado naturalmente com stevia pura.</p>
+            
+            <div class="nutrition-strip">
+              <div class="nutrition-item"><strong>115</strong><span>kcal</span></div>
+              <div class="nutrition-item"><strong>2.4g</strong><span>Proteínas</span></div>
+              <div class="nutrition-item"><strong>6.8g</strong><span>Carbos</span></div>
+            </div>
+
+            <button class="btn-clean-label-modal" onclick="openCleanLabelModal('zero')">
+              <i data-lucide="info" style="width: 14px; height: 14px;"></i> Ver Fórmula Aberta Clean Label
+            </button>
+
+            <div class="size-selector">
+              <button class="size-btn" onclick="selectBottleSize('zero', 300, 16.00, this)">300ml</button>
+              <button class="size-btn active" onclick="selectBottleSize('zero', 500, 20.00, this)">500ml</button>
+              <button class="size-btn" onclick="selectBottleSize('zero', 1000, 36.00, this)">1 Litro</button>
+            </div>
+
+            <div class="product-card-bottom">
+              <div class="price-tag">
+                <span class="currency">Valor unitário</span>
+                <span class="amount" id="price-zero">R$ 20,00</span>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn-primary" onclick="buySingleBottle('Zero Açúcar Clean', 'zero')" style="padding: 8px 12px; font-size: 0.78rem; border-radius: var(--radius-sm); box-shadow: none;" title="Comprar apenas 1 garrafa">
+                  Comprar 1 un
+                </button>
+                <button class="btn-add-slot" onclick="addFlavorToBox('Zero Açúcar Clean')">
+                  <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                  <span>Add ao Pack</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Blend 4: Frutas & Refrescância -->
+        <div class="product-card" data-category="casual">
+          <span class="card-badge" style="color: #FF4D6D; border-color: rgba(255,77,109,0.4); background: rgba(255,77,109,0.15);">Antioxidante</span>
+          <div class="product-visual-preview">
+            <div class="mini-bottle" style="background: linear-gradient(135deg, #2b051c, #4e0d37);">
+              <div class="mini-bottle-label" style="border-color: #FF4D6D;">FRUTAS VERMELHAS<br>& MORANGO</div>
+            </div>
+          </div>
+          <div class="product-info">
+            <h3>Frutas & Refrescância</h3>
+            <p class="product-subtitle">Blend funcional com morango fresco e amoras silvestres ricas em polifenóis antioxidantes.</p>
+            
+            <div class="nutrition-strip">
+              <div class="nutrition-item"><strong>160</strong><span>kcal</span></div>
+              <div class="nutrition-item"><strong>2.8g</strong><span>Proteínas</span></div>
+              <div class="nutrition-item"><strong>28g</strong><span>Carbos</span></div>
+            </div>
+
+            <button class="btn-clean-label-modal" onclick="openCleanLabelModal('red')">
+              <i data-lucide="info" style="width: 14px; height: 14px;"></i> Ver Fórmula Aberta Clean Label
+            </button>
+
+            <div class="size-selector">
+              <button class="size-btn" onclick="selectBottleSize('red', 300, 15.00, this)">300ml</button>
+              <button class="size-btn active" onclick="selectBottleSize('red', 500, 19.00, this)">500ml</button>
+              <button class="size-btn" onclick="selectBottleSize('red', 1000, 34.00, this)">1 Litro</button>
+            </div>
+
+            <div class="product-card-bottom">
+              <div class="price-tag">
+                <span class="currency">Valor unitário</span>
+                <span class="amount" id="price-red">R$ 19,00</span>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button class="btn-primary" onclick="buySingleBottle('Red Berries Fresh', 'red')" style="padding: 8px 12px; font-size: 0.78rem; border-radius: var(--radius-sm); box-shadow: none;" title="Comprar apenas 1 garrafa">
+                  Comprar 1 un
+                </button>
+                <button class="btn-add-slot" onclick="addFlavorToBox('Red Berries Fresh')">
+                  <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+                  <span>Add ao Pack</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1334,43 +1868,49 @@
     <div class="container">
       <div class="section-title">
         <span class="pill">Configurador Interativo</span>
-        <h2>Monte Seu Pack de Garrafas ("Build Your Box")</h2>
-        <p>Escolha o tamanho do kit, selecione seus blends favoritos garrafa por garrafa e desbloqueie descontos progressivos automáticos.</p>
+        <h2>Monte Seu Pack ("Build Your Box")</h2>
+        <p>Selecione a capacidade do fardo, preencha slot por slot e aproveite os descontos progressivos em tempo real.</p>
       </div>
 
       <div class="builder-card">
-        <!-- Passo 1: Tamanho da Caixa -->
         <div class="step-badge">
           <i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i>
-          <span>PASSO 1: Escolha a Capacidade do seu Pack</span>
+          <span>1. Defina o Tamanho da Caixa (Pack Slots)</span>
         </div>
 
         <div class="pack-type-selector">
+          <div class="pack-card" onclick="selectPackSize(1, 0, this)">
+            <span class="pack-badge-offer" style="background: rgba(255,255,255,0.2); color: #fff;">Avulso</span>
+            <h4>1 Garrafa Avulsa</h4>
+            <p>1 Unidade (Consumo Imediato)</p>
+            <div class="pack-price-hint">Preço Unitário</div>
+          </div>
+
           <div class="pack-card" onclick="selectPackSize(4, 0, this)">
             <h4>Pack Degustação</h4>
-            <p>4 Garrafas (Experimentar Sabores)</p>
-            <div class="pack-price-hint">Preço Base Unitário</div>
+            <p>4 Garrafas (Experimentar)</p>
+            <div class="pack-price-hint">Preço Base</div>
           </div>
 
           <div class="pack-card active" onclick="selectPackSize(6, 7, this)">
-            <span class="pack-badge-offer">7% OFF + Popular</span>
+            <span class="pack-badge-offer">7% OFF + Frete Reduzido</span>
             <h4>Kit Semanal</h4>
-            <p>6 Garrafas (1 garrafa por dia útil)</p>
-            <div class="pack-price-hint">7% de Desconto Real</div>
+            <p>6 Garrafas (1 por dia útil)</p>
+            <div class="pack-price-hint">7% de Desconto</div>
           </div>
 
           <div class="pack-card" onclick="selectPackSize(12, 15, this)">
-            <span class="pack-badge-offer" style="background:#00B4D8; color:#fff;">15% OFF + Frete Grátis</span>
-            <h4>Kit Atleta / Família</h4>
-            <p>12 Garrafas (Estoque Gelado)</p>
-            <div class="pack-price-hint">15% OFF + Frete Térmico Free</div>
+            <span class="pack-badge-offer" style="background:#00B4D8; color:#fff;">15% OFF + Frete Free</span>
+            <h4>Kit Família / Atleta</h4>
+            <p>12 Garrafas (Estoque Máximo)</p>
+            <div class="pack-price-hint">15% OFF + Frete Grátis</div>
           </div>
         </div>
 
-        <!-- Passo 2: Slots e Progresso -->
+        <!-- Slots e Barra de Progresso -->
         <div class="slots-visualizer">
           <div class="slots-header">
-            <span class="slots-title">Garrafas Selecionadas na Caixa</span>
+            <span class="slots-title">Garrafas Selecionadas no Pack</span>
             <span class="slots-counter" id="slotCounterText">0 de 6 garrafas</span>
           </div>
 
@@ -1383,23 +1923,66 @@
             <span id="incentiveText">Adicione 6 garrafas para preencher o Kit Semanal com 7% de desconto!</span>
           </div>
 
-          <!-- Slots Visuais -->
-          <div class="slots-container" id="slotsDisplay">
-            <!-- Gerado via JavaScript -->
+          <div class="slots-container" id="slotsDisplay"></div>
+        </div>
+
+        <!-- Distribuição de Sabores -->
+        <div class="step-badge">
+          <i data-lucide="sliders" style="width: 18px; height: 18px;"></i>
+          <span>2. Distribuição Livre de Sabores / Blends</span>
+        </div>
+
+        <div class="builder-flavors-grid">
+          <div class="flavor-pick-row">
+            <div class="flavor-meta">
+              <h5>Tradicional Cremoso</h5>
+              <span>Banana + Guaraná (R$ 18/un)</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeFlavorQty('Tradicional com Banana', -1)">-</button>
+              <span class="qty-display" id="qty-Tradicional com Banana">0</span>
+              <button class="qty-btn" onclick="changeFlavorQty('Tradicional com Banana', 1)">+</button>
+            </div>
+          </div>
+
+          <div class="flavor-pick-row">
+            <div class="flavor-meta">
+              <h5>High Protein (Atleta)</h5>
+              <span>Whey Protein Isolado (R$ 24/un)</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeFlavorQty('High Protein com Whey', -1)">-</button>
+              <span class="qty-display" id="qty-High Protein com Whey">0</span>
+              <button class="qty-btn" onclick="changeFlavorQty('High Protein com Whey', 1)">+</button>
+            </div>
+          </div>
+
+          <div class="flavor-pick-row">
+            <div class="flavor-meta">
+              <h5>Zero Açúcar Clean</h5>
+              <span>Água de coco + Stevia (R$ 20/un)</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeFlavorQty('Zero Açúcar Clean', -1)">-</button>
+              <span class="qty-display" id="qty-Zero Açúcar Clean">0</span>
+              <button class="qty-btn" onclick="changeFlavorQty('Zero Açúcar Clean', 1)">+</button>
+            </div>
+          </div>
+
+          <div class="flavor-pick-row">
+            <div class="flavor-meta">
+              <h5>Frutas & Refrescância</h5>
+              <span>Morangos + Amoras (R$ 19/un)</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeFlavorQty('Red Berries Fresh', -1)">-</button>
+              <span class="qty-display" id="qty-Red Berries Fresh">0</span>
+              <button class="qty-btn" onclick="changeFlavorQty('Red Berries Fresh', 1)">+</button>
+            </div>
           </div>
         </div>
 
-        <!-- Passo 3: Distribuição Livre de Sabores -->
-        <div class="step-badge">
-          <i data-lucide="sliders" style="width: 18px; height: 18px;"></i>
-          <span>PASSO 2: Distribua os Sabores no seu Pack</span>
-        </div>
-
-        <div class="builder-flavors-grid" id="builderFlavorsGrid">
-          <!-- Gerado dinamicamente via SQLite -->
-        </div>
-
-        <!-- Resumo & Botão Final -->
+        <!-- Barra de Resumo e Trava UX -->
         <div class="builder-summary">
           <div class="summary-prices">
             <div class="subtotal">
@@ -1419,136 +2002,395 @@
     </div>
   </section>
 
+  <!-- SEÇÃO 2.1: FOCO NA GARRAFA, CONSERVAÇÃO E RITUAL (OS 3 PILARES VISUAIS) -->
+  <section class="rituals-section" id="rituais">
+    <div class="container">
+      <div class="section-title">
+        <span class="pill">Segurança & Ritual</span>
+        <h2>Foco na Garrafa e Conservação Térmica</h2>
+        <p>Tudo o que você precisa saber sobre conservação, durabilidade e o ritual perfeito para saborear a textura aveludada do açaí puro.</p>
+      </div>
+
+      <div class="rituals-grid">
+        <!-- Pilar 1: Como Armazenar -->
+        <div class="ritual-card">
+          <div class="ritual-icon">
+            <i data-lucide="thermometer-snowflake" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>1. Como Armazenar</h3>
+          <ul>
+            <li><strong>No Freezer (-18°C a -10°C):</strong> Conserva sabor, cremosidade e antioxidantes por até <strong>90 dias</strong> lacrado.</li>
+            <li><strong>Na Geladeira (2°C a 6°C):</strong> Consumo ideal em até <strong>48 a 72 horas</strong> após descongelamento suave.</li>
+          </ul>
+          <div class="micro-tip">
+            <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+            <span>Dica de Ouro: Retire do freezer 15 min antes para textura de 'smoothie'.</span>
+          </div>
+        </div>
+
+        <!-- Pilar 2: Como Consumir (Ritual da Garrafa) -->
+        <div class="ritual-card">
+          <div class="ritual-icon">
+            <i data-lucide="rotate-cw" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>2. Ritual da Garrafa</h3>
+          <ul>
+            <li><strong>Agite Vigorosamente:</strong> Por ser 100% polpa pura sem espessantes químicos, a separação de fases é natural. Basta agitar!</li>
+            <li><strong>Estupidamente Gelado:</strong> Preserva o frescor e a consistência encorpada da fruta silvestre.</li>
+            <li><strong>Direto na Garrafa:</strong> Beba no trânsito, na esteira ou despeje na sua tigela preferida.</li>
+          </ul>
+          <div class="micro-tip">
+            <i data-lucide="check-check" style="width: 16px; height: 16px;"></i>
+            <span>Zero sujeira, sem liquidificador para lavar.</span>
+          </div>
+        </div>
+
+        <!-- Pilar 3: Embalagem & Sustentabilidade -->
+        <div class="ritual-card">
+          <div class="ritual-icon">
+            <i data-lucide="shield-check" style="width: 28px; height: 28px;"></i>
+          </div>
+          <h3>3. Embalagem & Sustentabilidade</h3>
+          <ul>
+            <li><strong>BPA Free (Zero Toxinas):</strong> Plástico PET virgem de grau farmacêutico e alimentício, 100% seguro para congelamento.</li>
+            <li><strong>Lacre Hermético Inviolável:</strong> Garante vácuo protetor contra oxidação e contato externo até sua mão.</li>
+            <li><strong>100% Reciclável:</strong> Embalagem sustentável que retorna integralmente ao ciclo ecológico pós-consumo.</li>
+          </ul>
+          <div class="micro-tip">
+            <i data-lucide="leaf" style="width: 16px; height: 16px;"></i>
+            <span>Compromisso D2C Verde com a Amazônia.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3.1: CLUBE DE ASSINATURA SEMANAL / QUINZENAL -->
+  <section class="subscription-section" id="assinatura">
+    <div class="container">
+      <div class="sub-card-container">
+        <div class="section-title" style="margin-bottom: 25px;">
+          <span class="pill" style="background: rgba(0, 229, 153, 0.2); color: var(--accent); border-color: var(--accent);">Recorrência Programada</span>
+          <h2>Clube de Assinatura: Sua Geladeira Sempre Abastecida</h2>
+          <p>Elimine a preocupação de ficar sem seu açaí no treino. Receba automaticamente em rotas frias programadas com benefícios exclusivos.</p>
+        </div>
+
+        <div class="sub-perks-bar">
+          <div class="sub-perk">
+            <i data-lucide="percent"></i>
+            <span>15% a 20% OFF Permanente</span>
+          </div>
+          <div class="sub-perk">
+            <i data-lucide="truck"></i>
+            <span>Frete Térmico Sempre Grátis</span>
+          </div>
+          <div class="sub-perk">
+            <i data-lucide="gift"></i>
+            <span>Brinde: Ecobag Térmica Exclusiva</span>
+          </div>
+          <div class="sub-perk">
+            <i data-lucide="calendar"></i>
+            <span>Pause ou Cancele sem Multas</span>
+          </div>
+        </div>
+
+        <!-- 4 Passos da Assinatura -->
+        <div class="sub-steps-grid">
+          <div class="sub-step-box">
+            <div class="step-num">1</div>
+            <h4>Frequência</h4>
+            <p>Escolha Entrega Semanal (rotina diária) ou Quinzenal (estoque familiar).</p>
+          </div>
+          <div class="sub-step-box">
+            <div class="step-num">2</div>
+            <h4>Volume do Pack</h4>
+            <p>Selecione 6 ou 12 garrafas por entrega térmica programada.</p>
+          </div>
+          <div class="sub-step-box">
+            <div class="step-num">3</div>
+            <h4>Troca Livre de Blends</h4>
+            <p>Mude os sabores toda semana via WhatsApp ou link rápido de autoatendimento.</p>
+          </div>
+          <div class="sub-step-box">
+            <div class="step-num">4</div>
+            <h4>Dia Fixo da Rota Fria</h4>
+            <p>Escolha seu dia de recebimento (ex: Toda segunda-feira de manhã).</p>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <button class="btn-primary" onclick="openSubscriptionWhatsApp()">
+            <i data-lucide="calendar-check" style="width: 20px; height: 20px;"></i>
+            <span>Ativar Meu Clube de Assinatura (15% OFF Recorrente)</span>
+          </button>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">
+            Aviso proativo 48h antes de cada entrega pelo WhatsApp para confirmar ou trocar os sabores.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- LOGÍSTICA TÉRMICA COLD-CHAIN -->
   <section class="cold-chain-section" id="logistica">
     <div class="container">
       <div class="section-title">
-        <span class="pill">Cadeia do Frio Garantida</span>
-        <h2>Como o Açaí Chega Trincando na sua Porta?</h2>
-        <p>Eliminamos qualquer risco de derretimento. Da esteira de envase até a sua geladeira em bolsa isotérmica lacrada.</p>
+        <span class="pill">Como Funciona a Rota</span>
+        <h2>Logística Fria: Da Fábrica à Sua Geladeira</h2>
+        <p>Bolsas isotérmicas profissionais e monitoramento de temperatura para garantir consistência perfeita.</p>
       </div>
 
       <div class="steps-grid">
         <div class="cold-step">
           <div class="step-number">1</div>
           <div class="step-icon-wrap">
-            <i data-lucide="snowflake" style="width: 32px; height: 32px;"></i>
+            <i data-lucide="snowflake" style="width: 28px; height: 28px;"></i>
           </div>
-          <h3>Batido e Ultracongelado</h3>
-          <p>Polpa especial grossa batida a fresco e submetida a choque térmico imediato para preservar nutrientes, sabor e textura pastosa.</p>
+          <h3>1. Batido Fresco & Selado</h3>
+          <p>Produzido exclusivamente com polpa pura especial tipo grosso, envasado e lacrado sob rigoroso controle térmico.</p>
         </div>
 
         <div class="cold-step">
           <div class="step-number">2</div>
           <div class="step-icon-wrap">
-            <i data-lucide="package-check" style="width: 32px; height: 32px;"></i>
+            <i data-lucide="package-check" style="width: 28px; height: 28px;"></i>
           </div>
-          <h3>Embalagem Isotérmica</h3>
-          <p>Seu pack é acondicionado em caixas térmicas com bolsas de gelo reciclável, mantendo a temperatura abaixo de 0°C por até 5 horas em rota.</p>
+          <h3>2. Rota Térmica Protegida</h3>
+          <p>Envio em bolsas térmicas seladas com blocos de gelo reciclável de alta densidade, suportando até 5 horas de rota.</p>
         </div>
 
         <div class="cold-step">
           <div class="step-number">3</div>
           <div class="step-icon-wrap">
-            <i data-lucide="refrigerator" style="width: 32px; height: 32px;"></i>
+            <i data-lucide="refrigerator" style="width: 28px; height: 28px;"></i>
           </div>
-          <h3>Pronto para o Consumo</h3>
-          <p>Beba na hora estupidamente gelado ou guarde no congelador por até 90 dias sem perder nenhuma propriedade da fruta.</p>
+          <h3>3. Direto no seu Freezer</h3>
+          <p>Pronto para saborear estupidamente gelado ou para armazenamento por até 90 dias com zero perda nutricional.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SIMULADOR DE FRETE E PONTOS DE RETIRADA -->
-  <section class="shipping-section" id="frete">
-    <div class="container">
-      <div class="shipping-box">
-        <div style="text-align: center; margin-bottom: 24px;">
-          <h3 style="font-size: 1.5rem; margin-bottom: 8px;">Simular Envio ou Retirada Térmica</h3>
-          <p style="color: var(--text-muted); font-size: 0.9rem;">Consulte o prazo de entrega expressa na sua região ou escolha um ponto parceiro Click & Collect gratuito.</p>
-        </div>
-
-        <div class="shipping-form">
-          <input type="text" class="shipping-input" id="cepInput" placeholder="Digite seu CEP ou Bairro (Ex: 40000-000 ou Pituba)" value="41810-000">
-          <button class="btn-calc-frete" onclick="calculateShipping()">
-            <i data-lucide="search" style="width: 18px; height: 18px;"></i>
-            <span>Calcular Frete</span>
-          </button>
-        </div>
-
-        <div class="shipping-results" id="shippingResults">
-          <div class="shipping-option highlight">
-            <div class="opt-info">
-              <h5>🛵 Entrega Térmica Expressa</h5>
-              <span id="shippingTimeDesc">Chega hoje entre 40 e 60 minutos (Bolsa gelada)</span>
-            </div>
-            <div class="opt-price" id="shippingExpressPrice">R$ 5,00</div>
-          </div>
-
-          <div class="shipping-option">
-            <div class="opt-info">
-              <h5>📍 Click & Collect (Ponto Parceiro)</h5>
-              <span id="shippingCollectDesc">Retirada imediata no freezer da Academia SmartFit</span>
-            </div>
-            <div class="opt-price" style="color: #00E599;">GRÁTIS</div>
-          </div>
-        </div>
+  <!-- SIMULADOR DE FRETE E CLICK & COLLECT -->
+  <section style="padding: 60px 0; background: var(--surface); border-top: 1px solid var(--surface-border); border-bottom: 1px solid var(--surface-border);">
+    <div class="container" style="max-width: 860px;">
+      <div style="text-align: center; margin-bottom: 20px;">
+        <span class="pill" style="background: rgba(0, 229, 153, 0.15); color: var(--accent);">Rotas Frias & Hubs de Coleta</span>
+        <h3 style="font-size: 1.6rem; margin-top: 8px; margin-bottom: 6px;">Simulador de Envio Térmico / Retirada Click & Collect</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">Informe seu CEP ou bairro para consultar os prazos e selecionar o método de envio para o checkout.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- CANAL DE REVENDA B2B & FOOD SERVICE -->
-  <section style="padding: 70px 0; background: linear-gradient(90deg, #18031d, #25062c);" id="revenda">
-    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 30px;">
-      <div style="max-width: 600px;">
-        <span class="pill" style="background: rgba(0, 229, 153, 0.15); color: var(--accent); border-color: rgba(0,229,153,0.3);">Canal Corporativo & Food Service</span>
-        <h2 style="font-size: 2rem; margin-top: 10px; margin-bottom: 12px;">Tem Academia, Cafeteria ou Restaurante?</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">Tenha um freezer consignado na sua loja e ofereça o melhor açaí engarrafado da cidade com margens de revenda de até 45% gravadas no SQLite.</p>
-      </div>
-      <div>
-        <button onclick="openB2BModal()" class="btn-primary" style="background: #FFF; color: #18031d; box-shadow: none;">
-          <i data-lucide="briefcase" style="width: 18px; height: 18px;"></i>
-          <span>Solicitar Tabela B2B / Revenda</span>
+      <!-- Campo de Busca e Botões de Localização em Tempo Real -->
+      <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
+        <input type="text" class="form-control" id="cepInput" placeholder="Digite seu CEP ou Bairro (Ex: Cajueiro, Pituba, Barra, Ondina...)" value="Cajueiro" style="flex: 1; min-width: 240px; margin-bottom: 0;">
+        <button class="btn-primary" onclick="calculateShipping()" style="padding: 12px 22px; font-size: 0.9rem;">
+          <i data-lucide="search" style="width: 16px; height: 16px;"></i> Calcular
+        </button>
+        <button class="btn-secondary" onclick="useCurrentLocation()" style="padding: 12px 18px; font-size: 0.85rem; background: rgba(0, 229, 153, 0.12); border: 1px solid var(--accent); color: var(--accent); font-weight: 700;" title="Localizar via GPS Google Maps">
+          <i data-lucide="crosshair" style="width: 16px; height: 16px; color: var(--accent);"></i> GPS em Tempo Real
         </button>
       </div>
+
+      <!-- GOOGLE MAPS INTERATIVO EM TEMPO REAL -->
+      <div id="mapWrapper" style="margin-bottom: 18px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--surface-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: #0e0212;">
+        <div style="background: rgba(255,255,255,0.03); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.82rem;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #00E599; box-shadow: 0 0 10px #00E599; animation: pulseGlow 1.5s infinite;"></span>
+            <strong style="color: #FFF;">Google Maps • Localização & Rota Fria em Tempo Real</strong>
+          </div>
+          <span id="mapStatusBadge" style="color: var(--accent); font-weight: 700; font-size: 0.78rem;">● Rota Ativa</span>
+        </div>
+        <div style="position: relative; width: 100%; height: 260px;">
+          <iframe id="googleMapIframe" width="100%" height="260" frameborder="0" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Cajueiro,%20Bahia&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+      
+        <input type="text" class="form-control" id="cepInput" placeholder="Digite seu CEP ou Bairro (Ex: 41810-000 ou Pituba)" value="41810-000" style="flex: 1; min-width: 240px; margin-bottom: 0;">
+        <button class="btn-primary" onclick="calculateShipping()" style="padding: 12px 22px; font-size: 0.9rem;">
+          <i data-lucide="search" style="width: 16px; height: 16px;"></i> Calcular
+        </button>
+        <button class="btn-secondary" onclick="useCurrentLocation()" style="padding: 12px 18px; font-size: 0.85rem;" title="Usar Localização Atual">
+          <i data-lucide="map-pin" style="width: 16px; height: 16px; color: var(--accent);"></i> Minha Localização
+        </button>
+      </div>
+
+      <!-- Resposta Visual Instantânea em 3 Níveis -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;" id="shippingCardsGrid">
+        <!-- Opção 1: Entrega Expressa -->
+        <div id="shipOpt-express" class="shipping-card-choice active" onclick="selectDeliveryMethod('express', 5.00, 'Entrega Térmica Expressa (40-60 min)', this)" style="border: 2px solid var(--accent); background: rgba(0,229,153,0.08); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: all 0.2s;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+            <h5 style="font-size: 0.95rem; font-weight: 700;" id="shipNoticeExpressTitle">🛵 Entrega Expressa</h5>
+            <span style="font-weight: 800; color: var(--accent);" id="priceDisplayExpress">R$ 5,00</span>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;" id="shipNoticeExpressDesc">Chega hoje em <strong>40 a 60 min</strong> em bolsa térmica lacrada com gelo.</p>
+          <span style="font-size: 0.72rem; color: #7df0bd; font-weight: 600;">✓ Selecionado para o Checkout</span>
+        </div>
+
+        <!-- Opção 2: Entrega Programada / Turnos Fixos -->
+        <div id="shipOpt-scheduled" class="shipping-card-choice" onclick="selectDeliveryMethod('scheduled', 4.00, 'Entrega Programada', this)" style="border: 1px solid var(--surface-border); background: rgba(255,255,255,0.02); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: all 0.2s;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+            <h5 style="font-size: 0.95rem; font-weight: 700;" id="shipNoticeScheduledTitle">🕒 Entrega Programada</h5>
+            <span style="font-weight: 800; color: var(--accent);" id="priceDisplayScheduled">R$ 4,00</span>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;" id="shipNoticeScheduledDesc">Turno da tarde hoje (<strong>16h às 18h</strong>) ou agende para amanhã cedo.</p>
+          <span style="font-size: 0.72rem; color: var(--text-dim);">Clique para escolher este turno</span>
+        </div>
+
+        <!-- Opção 3: Click & Collect (Pontos de Coleta Gratuitos) -->
+        <div id="shipOpt-collect" class="shipping-card-choice" onclick="selectDeliveryMethod('collect', 0.00, 'Click & Collect (Freezer Parceiro)', this)" style="border: 1px solid var(--surface-border); background: rgba(255,255,255,0.02); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: all 0.2s;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+            <h5 style="font-size: 0.95rem; font-weight: 700;">📍 Click & Collect</h5>
+            <span style="font-weight: 800; color: #00E599;">GRÁTIS</span>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;" id="shipNoticeCollectDesc">Retire em até 2h no freezer parceiro da <strong>SmartFit Pituba</strong> (1.2 km).</p>
+          <span style="font-size: 0.72rem; color: var(--text-dim);">Economia de frete</span>
+        </div>
+      </div>
+
+      <!-- Micro-selo Garantia Térmica -->
+      <div style="margin-top: 18px; padding: 10px 14px; background: rgba(0,0,0,0.3); border-radius: var(--radius-sm); border: 1px dashed var(--surface-border); font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 8px;" id="shipNoticeThermalBanner">
+        <i data-lucide="shield-check" style="width: 16px; height: 16px; color: var(--accent);"></i>
+        <span><strong>Garantia de Entrega Térmica:</strong> Seu pack viaja em embalagem isotérmica com gelo reutilizável lacrado. Chega gelado ou seu dinheiro de volta.</span>
+      </div>
     </div>
   </section>
 
-  <!-- MODAL DE CHECKOUT RÁPIDO WHATSAPP -->
+  <!-- SEÇÃO 3.2: CANAL B2B / REVENDA INTEGRADO -->
+  <section class="b2b-section" id="b2b">
+    <div class="container">
+      <div class="b2b-grid">
+        <div>
+          <span class="pill" style="background: rgba(0, 229, 153, 0.15); color: var(--accent); border-color: rgba(0,229,153,0.3);">Food Service & Corporativo</span>
+          <h2 style="font-size: 2.2rem; margin-top: 10px; margin-bottom: 12px;">Seja um Revendedor Parceiro do Açaí na Garrafa</h2>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Ideal para academias, estúdios de CrossFit, cafeterias, empórios saudáveis e lojas de suplementos. Produto selado "Grab & Go", zero manipulação no balcão e alta lucratividade.</p>
+
+          <div class="b2b-metrics">
+            <div class="metric-card">
+              <strong>35% a 50%</strong>
+              <span>Margem de Lucro Sugerida</span>
+            </div>
+            <div class="metric-card">
+              <strong>90 Dias</strong>
+              <span>Validade Congelado (Zero Perda)</span>
+            </div>
+            <div class="metric-card">
+              <strong>100% Pronto</strong>
+              <span>Sem Preparo / Zero Fricção</span>
+            </div>
+          </div>
+
+          <div style="font-size: 0.85rem; color: var(--text-muted);">
+            🎁 <strong>Kit Trade Marketing Incluso:</strong> Fornecemos display térmico de balcão e material com QR Code para revendedores recorrentes.
+          </div>
+        </div>
+
+        <!-- Formulário de Pré-Cadastro B2B em 4 Campos -->
+        <div class="b2b-form-card">
+          <h3 style="font-size: 1.3rem; margin-bottom: 6px;">Solicitar Tabela de Atacado B2B</h3>
+          <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 18px;">Preencha os 4 campos para receber a grade comercial no WhatsApp.</p>
+
+          <div class="form-group">
+            <label>1. Nome do Responsável & Telefone/WhatsApp:</label>
+            <input type="text" class="form-control" id="b2bContact" placeholder="Ex: Roberto Silva - (71) 98888-7777">
+          </div>
+
+          <div class="form-group">
+            <label>2. Razão Social / Nome Fantasia & CNPJ:</label>
+            <input type="text" class="form-control" id="b2bCompany" placeholder="Ex: CrossFit Salvador (ou 'Não possuo CNPJ ainda')">
+          </div>
+
+          <div class="form-group">
+            <label>3. Segmento do seu Negócio:</label>
+            <select class="form-control" id="b2bSegment">
+              <option value="Academia / Box CrossFit">Academia / Box de CrossFit / Estúdio</option>
+              <option value="Cafeteria / Empório Natural">Cafeteria / Empório Natural / Padaria</option>
+              <option value="Loja de Suplementos">Loja de Suplementação / Clínica</option>
+              <option value="Outros">Outro Segmento</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>4. Estimativa de Giro Semanal:</label>
+            <select class="form-control" id="b2bVolume">
+              <option value="24 a 48 garrafas (Lote Piloto / Teste)">24 a 48 garrafas (Lote Teste de Entrada)</option>
+              <option value="60 a 120 garrafas (Giro Médio)">60 a 120 garrafas (Giro Médio + Material PDV)</option>
+              <option value="Acima de 150 garrafas (Distribuição)">Acima de 150 garrafas (Reposição Programada)</option>
+            </select>
+          </div>
+
+          <button class="btn-whatsapp-send" onclick="sendB2BWhatsApp()" style="font-size: 0.95rem; padding: 14px;">
+            <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+            <span>Receber Tabela de Atacado no WhatsApp ➔</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE CHECKOUT RÁPIDO WHATSAPP COM PERSISTÊNCIA LOCALSTORAGE -->
   <div class="modal-overlay" id="checkoutModal">
     <div class="modal-window">
       <button class="modal-close" onclick="closeCheckoutModal()">
         <i data-lucide="x" style="width: 22px; height: 22px;"></i>
       </button>
 
-      <div class="modal-header">
-        <span class="logo-badge" style="background: #25D366; color: #022511; margin-bottom: 8px; display: inline-block;">Fechamento Rápido</span>
-        <h3>Finalizar Pedido via WhatsApp</h3>
-        <p>Preencha os dados de entrega. O pedido será <strong>registrado no banco SQLite</strong> e enviado formatado ao atendente.</p>
+      <div style="margin-bottom: 20px;">
+        <span class="logo-badge" style="background: #25D366; color: #022511; margin-bottom: 8px; display: inline-block;">One-Click WhatsApp Order</span>
+        <h3 style="font-size: 1.4rem; margin-bottom: 4px;">Finalizar Pedido Térmico</h3>
+        <p style="color: var(--text-muted); font-size: 0.82rem;">Sem burocracia de senha. Seus dados são salvos no seu aparelho para você refazer o pedido em 1 clique nas próximas vezes.</p>
       </div>
 
       <div class="form-group">
         <label>Seu Nome Completo:</label>
-        <input type="text" class="form-control" id="custName" placeholder="Ex: Marcos Santos" value="Marcos Santos">
+        <input type="text" class="form-control" id="custName" placeholder="Ex: Marcos Santos">
       </div>
 
       <div class="form-group">
-        <label>WhatsApp / Telefone:</label>
-        <input type="text" class="form-control" id="custPhone" placeholder="Ex: (71) 99999-8888" value="(71) 99999-8888">
+        <label>Endereço de Entrega ou Ponto de Coleta:</label>
+        <input type="text" class="form-control" id="custAddress" placeholder="Ex: Av. ACM, 1200 - Pituba (Apto 302)">
       </div>
 
       <div class="form-group">
-        <label>Endereço de Entrega (Rua, Número, Bairro e Referência):</label>
-        <input type="text" class="form-control" id="custAddress" placeholder="Ex: Av. Sete de Setembro, 500 - Apto 302" value="Av. ACM, 1200 - Pituba">
-      </div>
-
-      <div class="form-group">
-        <label>Forma de Pagamento:</label>
-        <select class="form-control" id="custPayment">
-          <option value="Pix (Chave Automática)">Pix (Aprovação Imediata)</option>
-          <option value="Cartão de Crédito / Débito na Entrega">Cartão na Maquininha (Entrega)</option>
-          <option value="Dinheiro">Dinheiro (Troco)</option>
+        <label>Método de Envio / Rota:</label>
+        <select class="form-control" id="custShippingMethod" onchange="onShippingMethodChange()">
+          <option value="express">🛵 Entrega Térmica Expressa (40-60 min) - R$ 5,00</option>
+          <option value="scheduled">🕒 Entrega Programada (Turno Tarde: 16h às 18h) - R$ 4,00</option>
+          <option value="collect">📍 Retirada Click & Collect (Freezer SmartFit Pituba) - GRÁTIS</option>
         </select>
+      </div>
+
+      <div class="form-group">
+        <label>Forma e Momento do Pagamento:</label>
+        <select class="form-control" id="custPayment" onchange="onPaymentChange()">
+          <optgroup label="⚡ Pagar Agora Online">
+            <option value="Pix (Chave Automática)">Pix Online (Aprovação Imediata)</option>
+            <option value="Cartão de Crédito Online">Cartão de Crédito Online (Link Seguro)</option>
+            <option value="Cartão de Débito Online">Cartão de Débito Online</option>
+          </optgroup>
+          <optgroup label="🛵 Pagar na Entrega / Retirada">
+            <option value="Pagar na Entrega: Cartão de Crédito (Maquininha)">Pagar na Entrega: Cartão de Crédito (Maquininha)</option>
+            <option value="Pagar na Entrega: Cartão de Débito (Maquininha)">Pagar na Entrega: Cartão de Débito (Maquininha)</option>
+            <option value="Pagar na Entrega: Pix (QR Code do Motoboy)">Pagar na Entrega: Pix (QR Code na Hora)</option>
+            <option value="Pagar na Entrega: Dinheiro">Pagar na Entrega: Dinheiro em Espécie</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- Campo Dinâmico: Troco para Dinheiro -->
+      <div class="form-group" id="trocoContainer" style="display: none; background: rgba(255, 179, 0, 0.08); border: 1px solid rgba(255, 179, 0, 0.3); border-radius: var(--radius-sm); padding: 12px;">
+        <label style="color: #ffd270; font-weight: 700;">Precisa de troco?</label>
+        <div style="display: flex; gap: 10px; margin-bottom: 8px;">
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer;">
+            <input type="radio" name="precisaTroco" value="nao" checked onchange="toggleTrocoInput(false)"> Não preciso de troco
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 0.82rem; cursor: pointer;">
+            <input type="radio" name="precisaTroco" value="sim" onchange="toggleTrocoInput(true)"> Sim, preciso de troco
+          </label>
+        </div>
+        <div id="trocoValorBox" style="display: none;">
+          <label style="font-size: 0.78rem; color: var(--text-muted);">Troco para quanto?</label>
+          <input type="text" class="form-control" id="trocoParaValor" placeholder="Ex: R$ 50,00 ou R$ 100,00" style="padding: 8px 12px;">
+        </div>
       </div>
 
       <div class="order-preview-box">
@@ -1556,54 +2398,120 @@
         <pre id="orderPreviewText">Calculando resumo do pedido...</pre>
       </div>
 
-      <button class="btn-whatsapp-send" onclick="sendOrderToWhatsApp()">
-        <i data-lucide="message-circle" style="width: 22px; height: 22px;"></i>
-        <span>Gravar no SQLite e Enviar Pedido ➔</span>
-      </button>
+      <!-- Área de Ações do Checkout (Mercado Pago vs WhatsApp) -->
+      <div id="checkoutActionButtons" style="display: flex; flex-direction: column; gap: 10px;">
+        <!-- Card de Alerta Anti-Fraude Mercado Pago -->
+        <div id="mpWarningCard" style="display: none; background: rgba(0, 158, 227, 0.12); border: 1px solid #009EE3; border-radius: var(--radius-sm); padding: 12px; font-size: 0.82rem; color: #FFF;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+            <span style="font-weight: 700; color: #00B4D8;">🔒 VALOR OFICIAL DA COMPRA:</span>
+            <span id="mpLockedValueBadge" style="font-size: 1.1rem; font-weight: 900; color: var(--accent); font-family: 'Outfit', sans-serif;">R$ 0,00</span>
+          </div>
+          <div style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.35;">
+            ⚠️ <strong>Atenção:</strong> O valor exato acima foi <strong>copiado automaticamente</strong> para a sua área de transferência. Na tela do Mercado Pago, basta colar ou digitar este valor exato. Pagamentos com valores divergentes <strong>não serão liberados</strong> pela nossa esteira de despacho térmico.
+          </div>
+        </div>
+
+        <!-- Botão Mercado Pago (Aparece em Pix Online ou Cartão Online) -->
+        <button id="btnMercadoPago" onclick="processMercadoPagoPayment()" style="display: none; background: #009EE3; color: #FFF; font-weight: 800; font-size: 1rem; width: 100%; padding: 15px; border-radius: var(--radius-full); border: none; cursor: pointer; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 4px 20px rgba(0, 158, 227, 0.4); transition: all 0.2s;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM11.19 17.5V15.77C9.28 15.65 7.76 14.7 7.6 12.8H9.36C9.52 13.88 10.37 14.42 11.64 14.42C12.98 14.42 13.68 13.82 13.68 12.95C13.68 11.96 12.87 11.63 11.23 11.24C9.17 10.74 7.84 9.98 7.84 8.24C7.84 6.64 9.24 5.57 11.19 5.43V3.7H12.79V5.44C14.48 5.61 15.67 6.48 15.86 8.07H14.1C13.93 7.22 13.26 6.8 12.23 6.8C11.13 6.8 10.37 7.31 10.37 8.16C10.37 8.97 11.08 9.31 12.63 9.71C14.79 10.24 16.2 10.98 16.2 12.84C16.2 14.59 14.71 15.6 12.79 15.77V17.5H11.19Z" fill="white"/>
+          </svg>
+          <span id="btnMpText">Pagar R$ 0,00 no Mercado Pago</span>
+        </button>
+
+        <!-- Botão WhatsApp Oficial -->
+        <button class="btn-whatsapp-send" id="btnWhatsappOrder" onclick="sendOrderToWhatsApp()">
+          <i data-lucide="message-circle" style="width: 22px; height: 22px;"></i>
+          <span id="btnWhatsappText">Enviar Pedido para WhatsApp ➔</span>
+        </button>
+      </div>
+
+      <!-- Micro-selo Mercado Pago Protegido -->
+      <div style="margin-top: 14px; text-align: center; font-size: 0.75rem; color: var(--text-dim); display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <i data-lucide="lock" style="width: 14px; height: 14px; color: #009EE3;"></i>
+        <span>Pagamentos protegidos e processados com segurança pelo <strong>Mercado Pago</strong>.</span>
+      </div>
     </div>
   </div>
 
-  <!-- MODAL B2B / REVENDA -->
-  <div class="modal-overlay" id="b2bModal">
-    <div class="modal-window">
-      <button class="modal-close" onclick="closeB2BModal()">
+  <!-- MODAL DE TRANSPARÊNCIA CLEAN LABEL -->
+  <div class="modal-overlay" id="cleanLabelModal">
+    <div class="clean-modal-window">
+      <button class="modal-close" onclick="closeCleanLabelModal()">
         <i data-lucide="x" style="width: 22px; height: 22px;"></i>
       </button>
 
-      <div class="modal-header">
-        <span class="logo-badge" style="background: #00E599; color: #022511; margin-bottom: 8px; display: inline-block;">Revenda Corporativa</span>
-        <h3>Cadastro de Parceiro B2B</h3>
-        <p>Receba a tabela oficial com descontos para fardos acima de 24 unidades.</p>
+      <div style="margin-bottom: 16px;">
+        <span class="pill" style="background: rgba(0, 229, 153, 0.15); color: var(--accent);">Transparência Frontal</span>
+        <h3 id="cleanModalTitle" style="font-size: 1.4rem; margin-top: 6px;">Fórmula Clean Label: Tradicional</h3>
+        <p style="color: var(--text-muted); font-size: 0.85rem;">Fórmula 100% aberta sem letrinhas miúdas ou xaropes ocultos.</p>
       </div>
 
-      <div class="form-group">
-        <label>Nome do Responsável:</label>
-        <input type="text" class="form-control" id="b2bName" placeholder="Ex: Carlos Eduardo">
+      <div class="ingredient-breakdown">
+        <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;">Composição Visual dos Ingredientes:</div>
+        <div class="breakdown-bar">
+          <div class="bar-seg-acai" id="barSeg1"></div>
+          <div class="bar-seg-fruit" id="barSeg2"></div>
+          <div class="bar-seg-sweet" id="barSeg3"></div>
+        </div>
+        <div class="breakdown-legend" id="cleanModalLegend">
+          <div class="legend-item"><div class="legend-color" style="background: #3e0442;"></div> 80% Polpa Especial Pura</div>
+          <div class="legend-item"><div class="legend-color" style="background: #ffb703;"></div> 15% Banana Fresca</div>
+          <div class="legend-item"><div class="legend-color" style="background: #00E599;"></div> 5% Água Mineral & Guaraná Nat.</div>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label>WhatsApp Comercial:</label>
-        <input type="text" class="form-control" id="b2bPhone" placeholder="Ex: (71) 98888-7777">
+      <div class="clean-badges-row">
+        <div class="clean-badge-box">
+          <i data-lucide="shield-check" style="color: var(--accent);"></i>
+          <span>0% Conservantes Químicos</span>
+        </div>
+        <div class="clean-badge-box">
+          <i data-lucide="ban" style="color: #ff4757;"></i>
+          <span>Sem Xarope de Milho</span>
+        </div>
+        <div class="clean-badge-box">
+          <i data-lucide="check" style="color: var(--accent);"></i>
+          <span>Polpa Especial Certificada</span>
+        </div>
+        <div class="clean-badge-box">
+          <i data-lucide="droplet" style="color: #00B4D8;"></i>
+          <span>Extração a Frio</span>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label>Nome da Empresa / Academia / Cafeteria:</label>
-        <input type="text" class="form-control" id="b2bCompany" placeholder="Ex: Fit Club Salvador">
+      <!-- Quadro Nutricional Resumido 4 Colunas (Seção 2.2 #14) -->
+      <div style="margin: 16px 0;">
+        <div style="font-size: 0.85rem; font-weight: 700; margin-bottom: 8px;">Tabela Nutricional Front-Facing (Porção 500ml):</div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center;">
+          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 8px; padding: 10px 4px;">
+            <strong id="cleanKcal" style="display: block; font-size: 1rem; color: #FFF;">185 kcal</strong>
+            <span style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase;">Valor Energético</span>
+          </div>
+          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 8px; padding: 10px 4px;">
+            <strong id="cleanCarb" style="display: block; font-size: 1rem; color: #FFF;">32g</strong>
+            <span style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase;">Carboidratos</span>
+          </div>
+          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 8px; padding: 10px 4px;">
+            <strong id="cleanFiber" style="display: block; font-size: 1rem; color: #00E599;">6.2g</strong>
+            <span style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase;">Fibras Puras</span>
+          </div>
+          <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 8px; padding: 10px 4px;">
+            <strong id="cleanFat" style="display: block; font-size: 1rem; color: #df9eff;">4.8g</strong>
+            <span style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase;">Ômega 6 e 9</span>
+          </div>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label>Previsão Semanal de Garrafas:</label>
-        <select class="form-control" id="b2bEst">
-          <option value="24 a 48 garrafas/semana">24 a 48 garrafas / semana (Kit Teste)</option>
-          <option value="50 a 100 garrafas/semana">50 a 100 garrafas / semana (Médio Giro)</option>
-          <option value="Acima de 100 garrafas/semana">Mais de 100 garrafas / semana (Grande Rede)</option>
-        </select>
+      <!-- Diferenciação Polpa Grossa vs Comum -->
+      <div style="background: rgba(108, 29, 114, 0.2); border: 1px solid var(--primary-light); border-radius: 8px; padding: 12px; font-size: 0.8rem; color: #e4c7ef; margin-bottom: 12px;">
+        <strong>🍇 Diferencial: Polpa Especial Tipo Grosso</strong><br>
+        Utilizamos mais de <strong>14% de sólidos reais da fruta</strong>, conferindo textura aveludada e altíssima concentração de antioxidantes naturais, sem necessidade de amidos, xaropes ou espessantes para render volume.
       </div>
 
-      <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="submitB2BForm()">
-        <i data-lucide="send" style="width: 18px; height: 18px;"></i>
-        <span>Solicitar Tabela e Salvar</span>
-      </button>
+      <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--surface-border); border-radius: 8px; padding: 12px; font-size: 0.8rem; color: var(--text-muted);">
+        <strong>Nota de Consistência:</strong> Como nosso açaí não contém espessantes artificiais, a separação de fases é normal. Agite a garrafa antes de beber para retomar a textura aveludada.
+      </div>
     </div>
   </div>
 
@@ -1612,13 +2520,13 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <div class="logo" style="margin-bottom: 14px;">
+          <div class="logo" style="margin-bottom: 12px;">
             <span>🍇 AÇAÍ NA GARRAFA</span>
           </div>
           <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 300px;">
-            A revolução do açaí artesanal: mais prático, saudável, sustentável e estupidamente gelado onde você estiver.
+            Açaí especial pronto para consumo: praticidade, sabor puro e preservação da cadeia fria onde você estiver.
           </p>
-          <div style="margin-top: 15px; color: var(--accent); font-size: 0.8rem; font-weight: 700;">
+          <div style="margin-top: 15px; color: var(--accent); font-size: 0.78rem; font-weight: 700;">
             CNPJ: 00.000.000/0001-00 • Salvador - BA
           </div>
         </div>
@@ -1627,224 +2535,180 @@
           <h5>Navegação</h5>
           <ul>
             <li><a href="#vitrine">Blends de Açaí</a></li>
-            <li><a href="#configurador">Monte seu Pack</a></li>
-            <li><a href="#logistica">Cadeia Térmica</a></li>
-            <li><a href="#frete">Simular Frete</a></li>
+            <li><a href="#configurador">Build Your Box</a></li>
+            <li><a href="#rituais">Conservação & Ritual</a></li>
+            <li><a href="#assinatura">Clube de Assinatura</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Institucional</h5>
+          <h5>Parcerias & Legal</h5>
           <ul>
-            <li><a href="#revenda">Canal Corporativo B2B</a></li>
-            <li><a href="#">Laudo e Tabela Nutricional</a></li>
+            <li><a href="#b2b">Para Empresas / B2B</a></li>
+            <li><a href="#">Laudos de Pureza Clean Label</a></li>
+            <li><a href="#">Política de Troca Térmica</a></li>
             <li><a href="#">Termos e Privacidade</a></li>
-            <li><a href="#">Política de Troca Fria</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h5>Atendimento Local</h5>
-          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px;">
-            Segunda a Sábado: 09h às 21h<br>
-            Domingos e Feriados: 11h às 19h
+          <h5>Atendimento & Logística</h5>
+          <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 6px;">
+            🕒 <strong>Turnos de Saída da Rota Fria:</strong><br>
+            • Manhã: 09h às 12h<br>
+            • Tarde: 14h às 18h<br>
+            • Noite: 18h às 21h
           </p>
-          <a href="https://wa.me/5571999999999" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 6px;">
-            <i data-lucide="phone-call" style="width: 16px; height: 16px;"></i>
-            (71) 99999-9999
-          </a>
+          <p style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 10px;">
+            📍 <strong>Bairros Atendidos:</strong> Pituba, Barra, Ondina, Itaigara, Rio Vermelho e proximidades (ou Retirada Grátis em Pontos Parceiros).
+          </p>
+          <div style="display: flex; gap: 12px; align-items: center; margin-top: 8px;">
+            <a href="https://wa.me/5575998912286" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
+              <i data-lucide="phone-call" style="width: 16px; height: 16px;"></i>
+              (75) 99891-2286
+            </a>
+            <a href="https://instagram.com" target="_blank" style="color: #df9eff; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 4px; font-size: 0.85rem;">
+              <i data-lucide="instagram" style="width: 15px; height: 15px;"></i>
+              @acainagarrafa
+            </a>
+          </div>
+          <div style="margin-top: 10px; font-size: 0.75rem; color: #7df0bd;">
+            ⚡ <strong>Chave Pix Oficial:</strong> financeiro@acainagarrafa.com.br
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Açaí na Garrafa D2C. Backend Node.js & SQLite Integrados. Todos os direitos reservados.</p>
+        <p>&copy; 2026 Açaí na Garrafa D2C. CNPJ: 00.000.000/0001-00 • Selo de Reciclagem • Declaração de Segurança e Boas Práticas Alimentares.</p>
       </div>
     </div>
   </footer>
 
-  <!-- Lógica Javascript Integrada com SQLite -->
+  <!-- LÓGICA JAVASCRIPT COMPLETA -->
   <script>
-    // Inicializa Lucide Icons
     lucide.createIcons();
+
+      // Atualização do Google Maps em tempo real ao digitar o bairro
+      const cepInputEl = document.getElementById('cepInput');
+      let mapDebounceTimer = null;
+      if (cepInputEl) {
+        cepInputEl.addEventListener('input', (e) => {
+          clearTimeout(mapDebounceTimer);
+          const val = e.target.value.trim();
+          if (val.length >= 3) {
+            mapDebounceTimer = setTimeout(() => {
+              atualizarMapaPorEndereco(val);
+              atualizarCalculoFreteRealtime(val);
+            }, 800);
+          }
+        });
+      }
+  
+      aplicarAvisosCustomizados();
 
     // Estado da Aplicação
     const state = {
       targetPackSize: 6,
       discountPercent: 7,
-      boxItems: [], // lista de sabores
-      productsList: [], // produtos vindos do SQLite
-      prices: {},
-      shippingCost: 5.00
+      boxItems: [],
+      prices: {
+        'Tradicional com Banana': 18.00,
+        'High Protein com Whey': 24.00,
+        'Zero Açúcar Clean': 20.00,
+        'Red Berries Fresh': 19.00
+      },
+      shippingCost: 2.50, // Com 6 garrafas ganha 50% de desconto no frete padrão de R$ 5,00
+      shippingMethodLabel: 'Entrega Térmica Expressa (40-60 min)',
+      shippingType: 'express'
     };
 
-    // Preços por tamanho na vitrine
-    const sizePrices = {};
-
-    // 1. Carregar Produtos do Backend SQLite
-    async function loadProductsFromDB(category = 'all') {
-      try {
-        const resp = await fetch(`/api/produtos?categoria=${category}`);
-        if (!resp.ok) throw new Error('Falha na API');
-        const data = await resp.json();
-        state.productsList = data.produtos || [];
-        renderProductsGrid(state.productsList);
-        renderBuilderFlavors(state.productsList);
-      } catch (err) {
-        console.warn('Backend SQLite offline ou rodando estático. Usando dados locais de fallback.', err);
-        useFallbackData();
+    // Fórmulas Clean Label para o Modal
+    const cleanLabelData = {
+      trad: {
+        title: "Blend Tradicional (Energia & Sabor)",
+        legend: `
+          <div class="legend-item"><div class="legend-color" style="background: #3e0442;"></div> 80% Polpa Especial Pura</div>
+          <div class="legend-item"><div class="legend-color" style="background: #ffb703;"></div> 15% Banana Prata Fresca</div>
+          <div class="legend-item"><div class="legend-color" style="background: #00E599;"></div> 5% Água Mineral & Guaraná Nat.</div>
+        `,
+        seg1: '80%', seg2: '15%', seg3: '5%',
+        kcal: '185 kcal', carb: '32g', fiber: '6.2g', fat: '4.8g'
+      },
+      prot: {
+        title: "Blend High Protein (Atleta / Performance)",
+        legend: `
+          <div class="legend-item"><div class="legend-color" style="background: #3e0442;"></div> 65% Polpa Especial Pura</div>
+          <div class="legend-item"><div class="legend-color" style="background: #00B4D8;"></div> 25% Whey Protein Isolado</div>
+          <div class="legend-item"><div class="legend-color" style="background: #ffb703;"></div> 10% Pasta de Amendoim Integral</div>
+        `,
+        seg1: '65%', seg2: '25%', seg3: '10%',
+        kcal: '280 kcal', carb: '26g', fiber: '7.5g', fat: '8.2g'
+      },
+      zero: {
+        title: "Blend Zero Açúcar / Clean Label 100% Puro",
+        legend: `
+          <div class="legend-item"><div class="legend-color" style="background: #3e0442;"></div> 85% Polpa Especial Tipo Grosso</div>
+          <div class="legend-item"><div class="legend-color" style="background: #70E000;"></div> 14% Água de Coco Natural</div>
+          <div class="legend-item"><div class="legend-color" style="background: #00E599;"></div> 1% Stevia Pura em Folhas</div>
+        `,
+        seg1: '85%', seg2: '14%', seg3: '1%',
+        kcal: '115 kcal', carb: '6.8g', fiber: '5.8g', fat: '3.6g'
+      },
+      red: {
+        title: "Blend Frutas & Refrescância (Red Berries)",
+        legend: `
+          <div class="legend-item"><div class="legend-color" style="background: #3e0442;"></div> 70% Polpa Especial Pura</div>
+          <div class="legend-item"><div class="legend-color" style="background: #FF4D6D;"></div> 25% Morangos & Amoras Frescas</div>
+          <div class="legend-item"><div class="legend-color" style="background: #00E599;"></div> 5% Água Mineral Suave</div>
+        `,
+        seg1: '70%', seg2: '25%', seg3: '5%',
+        kcal: '160 kcal', carb: '28g', fiber: '6.0g', fat: '3.9g'
       }
-    }
+    };
 
-    function useFallbackData() {
-      state.productsList = [
-        {
-          id: 1,
-          nome: 'Tradicional Cremoso',
-          categoria: 'casual',
-          descricao: 'Polpa especial batida com banana prata e toque suave de guaraná natural da Amazônia.',
-          destaque: 'Mais Pedido',
-          badge: 'Energia Pura',
-          kcal: 185, proteinas: 3.2, carbos: 32,
-          preco_300ml: 14.00, preco_500ml: 18.00, preco_1000ml: 32.00
-        },
-        {
-          id: 2,
-          nome: 'High Protein Turbo',
-          categoria: 'treino',
-          descricao: 'Blend potente com Whey Protein Isolado 100% puro e pasta de amendoim integral crocante.',
-          destaque: '25g Proteína',
-          badge: 'Performance',
-          kcal: 280, proteinas: 25.4, carbos: 26,
-          preco_300ml: 18.00, preco_500ml: 24.00, preco_1000ml: 42.00
-        },
-        {
-          id: 3,
-          nome: 'Zero Açúcar / Clean Label',
-          categoria: 'zero',
-          descricao: 'Polpa especial tipo grosso, batida apenas com água de coco natural. Adoçado com stevia pura.',
-          destaque: 'Zero Açúcar',
-          badge: 'Clean Label',
-          kcal: 115, proteinas: 2.4, carbos: 6.8,
-          preco_300ml: 16.00, preco_500ml: 20.00, preco_1000ml: 36.00
-        },
-        {
-          id: 4,
-          nome: 'Red Berries Fresh',
-          categoria: 'casual',
-          descricao: 'Açaí artesanal infusionado com morangos frescos e amoras silvestres. Refrescância pura.',
-          destaque: 'Antioxidante',
-          badge: 'Frutas Frescas',
-          kcal: 160, proteinas: 2.8, carbos: 28,
-          preco_300ml: 15.00, preco_500ml: 19.00, preco_1000ml: 34.00
-        }
-      ];
-      renderProductsGrid(state.productsList);
-      renderBuilderFlavors(state.productsList);
-    }
-
-    function renderProductsGrid(products) {
-      const grid = document.getElementById('productGrid');
-      grid.innerHTML = '';
-
-      products.forEach(p => {
-        state.prices[p.nome] = p.preco_500ml;
-        sizePrices[p.id] = { 300: p.preco_300ml, 500: p.preco_500ml, 1000: p.preco_1000ml };
-
-        const card = document.createElement('div');
-        card.className = 'product-card';
-        card.setAttribute('data-category', p.categoria);
-
-        card.innerHTML = `
-          <span class="card-badge">${p.destaque || 'Blend Especial'}</span>
-          <div class="product-visual-preview">
-            <div class="mini-bottle">
-              <div class="mini-bottle-label">${p.nome.toUpperCase()}</div>
-            </div>
-          </div>
-          <div class="product-info">
-            <h3>${p.nome}</h3>
-            <p class="product-subtitle">${p.descricao}</p>
-            
-            <div class="nutrition-strip">
-              <div class="nutrition-item">
-                <strong>${p.kcal}</strong>
-                <span>kcal</span>
-              </div>
-              <div class="nutrition-item">
-                <strong>${p.proteinas}g</strong>
-                <span>Proteínas</span>
-              </div>
-              <div class="nutrition-item">
-                <strong>${p.carbos}g</strong>
-                <span>Carbos</span>
-              </div>
-            </div>
-
-            <div class="size-selector" data-prod="${p.id}">
-              <button class="size-btn" onclick="selectBottleSize(${p.id}, 300, ${p.preco_300ml}, this)">300ml</button>
-              <button class="size-btn active" onclick="selectBottleSize(${p.id}, 500, ${p.preco_500ml}, this)">500ml</button>
-              <button class="size-btn" onclick="selectBottleSize(${p.id}, 1000, ${p.preco_1000ml}, this)">1 Litro</button>
-            </div>
-
-            <div class="product-card-bottom">
-              <div class="price-tag">
-                <span class="currency">Valor unitário (500ml)</span>
-                <span class="amount" id="price-val-${p.id}">R$ ${p.preco_500ml.toFixed(2).replace('.', ',')}</span>
-              </div>
-              <button class="btn-add-slot" onclick="addFlavorToBox('${p.nome}')">
-                <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
-                <span>Add ao Pack</span>
-              </button>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+    function openCleanLabelModal(key) {
+      const data = cleanLabelData[key];
+      if (!data) return;
+      document.getElementById('cleanModalTitle').textContent = data.title;
+      document.getElementById('cleanModalLegend').innerHTML = data.legend;
+      document.getElementById('barSeg1').style.width = data.seg1;
+      document.getElementById('barSeg2').style.width = data.seg2;
+      document.getElementById('barSeg3').style.width = data.seg3;
+      if (document.getElementById('cleanKcal')) document.getElementById('cleanKcal').textContent = data.kcal;
+      if (document.getElementById('cleanCarb')) document.getElementById('cleanCarb').textContent = data.carb;
+      if (document.getElementById('cleanFiber')) document.getElementById('cleanFiber').textContent = data.fiber;
+      if (document.getElementById('cleanFat')) document.getElementById('cleanFat').textContent = data.fat;
+      document.getElementById('cleanLabelModal').classList.add('open');
       lucide.createIcons();
     }
 
-    function renderBuilderFlavors(products) {
-      const container = document.getElementById('builderFlavorsGrid');
-      container.innerHTML = '';
-
-      products.forEach(p => {
-        const row = document.createElement('div');
-        row.className = 'flavor-pick-row';
-        row.innerHTML = `
-          <div class="flavor-meta">
-            <h5>${p.nome}</h5>
-            <span>R$ ${p.preco_500ml.toFixed(2).replace('.', ',')} / un (500ml)</span>
-          </div>
-          <div class="qty-controls">
-            <button class="qty-btn" onclick="changeFlavorQty('${p.nome}', -1)">-</button>
-            <span class="qty-display" id="qty-${p.nome}">0</span>
-            <button class="qty-btn" onclick="changeFlavorQty('${p.nome}', 1)">+</button>
-          </div>
-        `;
-        container.appendChild(row);
-      });
-      updateBuilderUI();
+    function closeCleanLabelModal() {
+      document.getElementById('cleanLabelModal').classList.remove('open');
     }
 
-    function selectBottleSize(prodId, size, price, btn) {
+    function selectBottleSize(prod, size, price, btn) {
       const container = btn.parentElement;
       container.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      const priceElem = document.getElementById(`price-val-${prodId}`);
-      if (priceElem) {
-        priceElem.textContent = `R$ ${price.toFixed(2).replace('.', ',')}`;
-      }
+      const priceElem = document.getElementById(`price-${prod}`);
+      priceElem.textContent = `R$ ${price.toFixed(2).replace('.', ',')}`;
     }
 
-    // Filtragem por Objetivo
     function filterCategory(cat, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      loadProductsFromDB(cat);
+
+      const cards = document.querySelectorAll('.product-card');
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-category') === cat) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
     }
 
-    // Seleção de Tamanho do Pack
     function selectPackSize(size, discount, card) {
       document.querySelectorAll('.pack-card').forEach(c => c.classList.remove('active'));
       card.classList.add('active');
@@ -1852,7 +2716,6 @@
       state.targetPackSize = size;
       state.discountPercent = discount;
 
-      // Se o tamanho novo for menor que o atual, fatia o excesso
       if (state.boxItems.length > size) {
         state.boxItems = state.boxItems.slice(0, size);
       }
@@ -1860,23 +2723,20 @@
       updateBuilderUI();
     }
 
-    // Adicionar sabor diretamente pelo botão do catálogo
     function addFlavorToBox(flavor) {
       if (state.boxItems.length >= state.targetPackSize) {
-        alert(`Seu Pack já atingiu a capacidade máxima de ${state.targetPackSize} garrafas! Remova uma ou selecione um kit maior.`);
+        alert(`Seu Pack já atingiu a capacidade de ${state.targetPackSize} garrafas! Remova uma garrafa ou mude para o kit de 12.`);
         return;
       }
       state.boxItems.push(flavor);
       updateBuilderUI();
-      // Leva suavemente até o configurador
       document.getElementById('configurador').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Incrementar / Decrementar sabor
     function changeFlavorQty(flavor, delta) {
       if (delta > 0) {
         if (state.boxItems.length >= state.targetPackSize) {
-          alert(`Capacidade do Pack (${state.targetPackSize} garrafas) atingida!`);
+          alert(`Capacidade máxima do kit (${state.targetPackSize} garrafas) atingida!`);
           return;
         }
         state.boxItems.push(flavor);
@@ -1889,71 +2749,66 @@
       updateBuilderUI();
     }
 
-    // Remover item de slot específico
     function removeSlot(index) {
       state.boxItems.splice(index, 1);
       updateBuilderUI();
     }
 
-    // Atualização Geral da Interface do Configurador
     function updateBuilderUI() {
       const totalSelected = state.boxItems.length;
       const progressPercent = Math.min(100, (totalSelected / state.targetPackSize) * 100);
 
-      // Barra de Progresso
-      const progressFill = document.getElementById('progressBarFill');
-      if (progressFill) progressFill.style.width = `${progressPercent}%`;
-      const counterText = document.getElementById('slotCounterText');
-      if (counterText) counterText.textContent = `${totalSelected} de ${state.targetPackSize} garrafas`;
+      document.getElementById('progressBarFill').style.width = `${progressPercent}%`;
+      document.getElementById('slotCounterText').textContent = `${totalSelected} de ${state.targetPackSize} garrafas`;
 
-      // Alerta de Incentivo
       const missing = state.targetPackSize - totalSelected;
       const alertElem = document.getElementById('incentiveAlert');
       const textElem = document.getElementById('incentiveText');
 
-      if (alertElem && textElem) {
-        if (missing > 0) {
-          textElem.textContent = `Adicione mais ${missing} garrafa(s) para completar seu Kit de ${state.targetPackSize} un com ${state.discountPercent}% de desconto!`;
-          alertElem.style.display = 'flex';
-        } else {
-          textElem.textContent = `🎉 Perfeito! Seu Pack está completo com ${state.discountPercent}% de desconto aplicado!`;
-          alertElem.style.borderColor = 'var(--accent)';
-          alertElem.style.background = 'rgba(0, 229, 153, 0.15)';
-          alertElem.style.color = '#7df0bd';
-        }
+      if (missing > 0) {
+        textElem.textContent = `Adicione mais ${missing} garrafa(s) para completar o Pack de ${state.targetPackSize} un com ${state.discountPercent}% de desconto!`;
+        alertElem.style.display = 'flex';
+      } else {
+        textElem.textContent = `🎉 Perfeito! Seu Pack está completo com ${state.discountPercent}% de desconto aplicado!`;
+        alertElem.style.borderColor = 'var(--accent)';
+        alertElem.style.background = 'rgba(0, 229, 153, 0.15)';
+        alertElem.style.color = '#7df0bd';
       }
 
-      // Renderizar Slots Visuais
+      // Renderizar Slots
       const slotsContainer = document.getElementById('slotsDisplay');
-      if (slotsContainer) {
-        slotsContainer.innerHTML = '';
-        for (let i = 0; i < state.targetPackSize; i++) {
-          const item = state.boxItems[i];
-          const slot = document.createElement('div');
-          if (item) {
-            slot.className = 'slot-item filled';
-            slot.innerHTML = `
-              <i data-lucide="wine" style="width: 22px; height: 22px; margin-bottom: 6px; color: var(--accent);"></i>
-              <span style="font-weight: 700; text-align: center; font-size: 0.7rem; line-height: 1.1;">${item.split(' ')[0]}</span>
-              <button class="slot-remove" onclick="removeSlot(${i})">&times;</button>
-            `;
-          } else {
-            slot.className = 'slot-item';
-            slot.innerHTML = `
-              <i data-lucide="plus" style="width: 18px; height: 18px; margin-bottom: 4px; opacity: 0.4;"></i>
-              <span>Vazio ${i + 1}</span>
-            `;
-          }
-          slotsContainer.appendChild(slot);
-        }
-        lucide.createIcons();
-      }
+      slotsContainer.innerHTML = '';
 
-      // Atualizar contadores de cada sabor
-      const flavorCounts = {};
-      state.productsList.forEach(p => flavorCounts[p.nome] = 0);
+      for (let i = 0; i < state.targetPackSize; i++) {
+        const item = state.boxItems[i];
+        const slot = document.createElement('div');
+        if (item) {
+          slot.className = 'slot-item filled';
+          slot.innerHTML = `
+            <i data-lucide="wine" style="width: 20px; height: 20px; margin-bottom: 4px; color: var(--accent);"></i>
+            <span style="font-weight: 700; text-align: center; font-size: 0.68rem; line-height: 1.1;">${item.split(' ')[0]}</span>
+            <button class="slot-remove" onclick="removeSlot(${i})">&times;</button>
+          `;
+        } else {
+          slot.className = 'slot-item';
+          slot.innerHTML = `
+            <i data-lucide="plus" style="width: 16px; height: 16px; margin-bottom: 4px; opacity: 0.4;"></i>
+            <span>Vazio ${i + 1}</span>
+          `;
+        }
+        slotsContainer.appendChild(slot);
+      }
+      lucide.createIcons();
+
+      // Contadores de sabor
+      const flavorCounts = {
+        'Tradicional com Banana': 0,
+        'High Protein com Whey': 0,
+        'Zero Açúcar Clean': 0,
+        'Red Berries Fresh': 0
+      };
       state.boxItems.forEach(item => {
-        flavorCounts[item] = (flavorCounts[item] || 0) + 1;
+        if (flavorCounts[item] !== undefined) flavorCounts[item]++;
       });
 
       for (const [flavor, count] of Object.entries(flavorCounts)) {
@@ -1961,7 +2816,7 @@
         if (display) display.textContent = count;
       }
 
-      // Calcular Subtotal e Total
+      // Valores
       let subtotal = 0;
       state.boxItems.forEach(item => {
         subtotal += state.prices[item] || 18.00;
@@ -1970,35 +2825,56 @@
       const discountValue = subtotal * (state.discountPercent / 100);
       const total = subtotal - discountValue;
 
-      const subElem = document.getElementById('summarySubtotal');
-      const discElem = document.getElementById('summaryDiscountPill');
-      const totElem = document.getElementById('summaryTotal');
+      document.getElementById('summarySubtotal').textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
+      document.getElementById('summaryDiscountPill').textContent = `${state.discountPercent}% OFF (-R$ ${discountValue.toFixed(2).replace('.', ',')})`;
+      document.getElementById('summaryTotal').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
 
-      if (subElem) subElem.textContent = `R$ ${subtotal.toFixed(2).replace('.', ',')}`;
-      if (discElem) discElem.textContent = `${state.discountPercent}% OFF (-R$ ${discountValue.toFixed(2).replace('.', ',')})`;
-      if (totElem) totElem.textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
-
-      // Botão Finalizar
+      // Botão Trava UX
       const btn = document.getElementById('btnFinalizeBox');
       const btnText = document.getElementById('btnFinalizeText');
 
-      if (btn && btnText) {
-        if (totalSelected === state.targetPackSize) {
-          btn.disabled = false;
-          btn.style.opacity = '1';
-          btn.style.cursor = 'pointer';
-          btnText.textContent = `Avançar com Pack Completo (${state.targetPackSize} Garrafas) ➔`;
-        } else {
-          btn.disabled = true;
-          btn.style.opacity = '0.5';
-          btn.style.cursor = 'not-allowed';
-          btnText.textContent = `Complete ${state.targetPackSize} Garrafas para Avançar`;
-        }
+      if (totalSelected === state.targetPackSize) {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.cursor = 'pointer';
+        btnText.textContent = state.targetPackSize === 1 
+          ? `Avançar com 1 Garrafa Avulsa ➔` 
+          : `Avançar com Pack Completo (${state.targetPackSize} Garrafas) ➔`;
+      } else {
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.style.cursor = 'not-allowed';
+        btnText.textContent = state.targetPackSize === 1
+          ? `Selecione 1 Garrafa para Avançar`
+          : `Complete ${state.targetPackSize} Garrafas para Avançar`;
       }
     }
 
-    // Modal de Checkout e Payload WhatsApp
+    // Comprar 1 garrafa avulsa diretamente sem precisar montar pack
+    function buySingleBottle(flavor, prodKey) {
+      // Configura estado para 1 unidade avulsa
+      state.targetPackSize = 1;
+      state.discountPercent = 0;
+      state.boxItems = [flavor];
+
+      // Atualiza visual dos cards de kit para destacar "1 Garrafa Avulsa"
+      const packCards = document.querySelectorAll('.pack-card');
+      packCards.forEach(c => c.classList.remove('active'));
+      if (packCards[0]) packCards[0].classList.add('active');
+
+      updateBuilderUI();
+      openCheckoutModal();
+    }
+
+    // Modal de Checkout e LocalStorage
     function openCheckoutModal() {
+      // Carregar do localStorage se existir
+      const savedName = localStorage.getItem('acai_cust_name');
+      const savedAddress = localStorage.getItem('acai_cust_address');
+      if (savedName) document.getElementById('custName').value = savedName;
+      if (savedAddress) document.getElementById('custAddress').value = savedAddress;
+
+      onPaymentChange();
       updateOrderPreview();
       document.getElementById('checkoutModal').classList.add('open');
     }
@@ -2007,11 +2883,304 @@
       document.getElementById('checkoutModal').classList.remove('open');
     }
 
-    function generateOrderData() {
+    
+    // Carregar avisos e turnos personalizados do Administrador
+    function aplicarAvisosCustomizados() {
+      const expressDesc = localStorage.getItem('acai_notice_express_desc');
+      const expressPrice = localStorage.getItem('acai_notice_express_price');
+      const expressTitle = localStorage.getItem('acai_notice_express_title');
+
+      const schedDesc = localStorage.getItem('acai_notice_sched_desc');
+      const schedPrice = localStorage.getItem('acai_notice_sched_price');
+      const schedTitle = localStorage.getItem('acai_notice_sched_title');
+
+      const collectDesc = localStorage.getItem('acai_notice_collect_desc');
+      const thermalBanner = localStorage.getItem('acai_notice_thermal');
+
+      // Atualizar Expressa
+      const elExpressP = document.getElementById('shipNoticeExpressDesc');
+      if (elExpressP && expressDesc) elExpressP.innerHTML = expressDesc;
+      const elExpressPrice = document.getElementById('priceDisplayExpress');
+      if (elExpressPrice && expressPrice) elExpressPrice.textContent = 'R$ ' + expressPrice;
+      const elExpressTitle = document.getElementById('shipNoticeExpressTitle');
+      if (elExpressTitle && expressTitle) elExpressTitle.innerHTML = '🛵 ' + expressTitle;
+
+      // Atualizar Programada (Turnos)
+      const elSchedP = document.getElementById('shipNoticeScheduledDesc');
+      if (elSchedP && schedDesc) elSchedP.innerHTML = schedDesc;
+      const elSchedPrice = document.getElementById('priceDisplayScheduled');
+      if (elSchedPrice && schedPrice) elSchedPrice.textContent = 'R$ ' + schedPrice;
+      const elSchedTitle = document.getElementById('shipNoticeScheduledTitle');
+      if (elSchedTitle && schedTitle) elSchedTitle.innerHTML = '🕒 ' + schedTitle;
+
+      // Atualizar Click & Collect
+      const elCollectP = document.getElementById('shipNoticeCollectDesc');
+      if (elCollectP && collectDesc) elCollectP.innerHTML = collectDesc;
+
+      // Atualizar Garantia Térmica
+      const elThermal = document.getElementById('shipNoticeThermalBanner');
+      if (elThermal && thermalBanner) elThermal.innerHTML = '<strong>Garantia de Entrega Térmica:</strong> ' + thermalBanner;
+    }
+
+    function selectDeliveryMethod(type, baseCost, label, cardElement) {
+      document.querySelectorAll('.shipping-card-choice').forEach(c => {
+        c.style.border = '1px solid var(--surface-border)';
+        c.style.background = 'rgba(255,255,255,0.02)';
+        const statusSpan = c.querySelector('span:last-child');
+        if (statusSpan) statusSpan.style.color = 'var(--text-dim)';
+      });
+
+      if (cardElement) {
+        cardElement.style.border = '2px solid var(--accent)';
+        cardElement.style.background = 'rgba(0,229,153,0.08)';
+        const statusSpan = cardElement.querySelector('span:last-child');
+        if (statusSpan) statusSpan.style.color = '#7df0bd';
+      }
+
+      state.shippingType = type;
+      state.shippingMethodLabel = label;
+
+      if (type === 'collect') {
+        state.shippingCost = 0.00;
+      } else if (state.targetPackSize >= 12) {
+        state.shippingCost = 0.00;
+      } else if (state.targetPackSize === 6) {
+        state.shippingCost = baseCost * 0.5; // 50% OFF no frete
+      } else {
+        state.shippingCost = baseCost;
+      }
+
+      const select = document.getElementById('custShippingMethod');
+      if (select) select.value = type;
+
+      updateOrderPreview();
+    }
+
+    function onShippingMethodChange() {
+      const select = document.getElementById('custShippingMethod');
+      const val = select.value;
+      if (val === 'express') {
+        selectDeliveryMethod('express', 5.00, 'Entrega Térmica Expressa (40-60 min)', document.getElementById('shipOpt-express'));
+      } else if (val === 'scheduled') {
+        selectDeliveryMethod('scheduled', 4.00, 'Entrega Programada (Turno Tarde: 16h às 18h)', document.getElementById('shipOpt-scheduled'));
+      } else {
+        selectDeliveryMethod('collect', 0.00, 'Retirada Click & Collect (Freezer SmartFit Pituba)', document.getElementById('shipOpt-collect'));
+      }
+    }
+
+        // Geolocalização GPS Google Maps em Tempo Real
+    function useCurrentLocation() {
+      const mapBadge = document.getElementById('mapStatusBadge');
+      const cepInp = document.getElementById('cepInput');
+      if (mapBadge) mapBadge.innerHTML = '🔄 Localizando via GPS...';
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          pos => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            cepInp.value = `Minha Posição GPS (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+            
+            // Atualizar Google Maps Dinamicamente
+            const mapFrame = document.getElementById('googleMapIframe');
+            if (mapFrame) {
+              mapFrame.src = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+            }
+            if (mapBadge) mapBadge.innerHTML = '● Localização GPS Fixada!';
+            atualizarCalculoFreteRealtime(cepInp.value);
+          },
+          err => {
+            // Fallback para localização padrão
+            const loc = cepInp.value.trim() || 'Cajueiro, Bahia';
+            atualizarMapaPorEndereco(loc);
+            if (mapBadge) mapBadge.innerHTML = '● Posição Atualizada';
+            atualizarCalculoFreteRealtime(loc);
+          },
+          { enableHighAccuracy: true, timeout: 6000 }
+        );
+      } else {
+        const loc = cepInp.value.trim() || 'Cajueiro, Bahia';
+        atualizarMapaPorEndereco(loc);
+        atualizarCalculoFreteRealtime(loc);
+      }
+    }
+
+    function atualizarMapaPorEndereco(endereco) {
+      const mapFrame = document.getElementById('googleMapIframe');
+      const mapBadge = document.getElementById('mapStatusBadge');
+      if (mapFrame && endereco) {
+        mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(endereco + ', Bahia')}&z=14&output=embed`;
+        if (mapBadge) mapBadge.innerHTML = '● Rota: ' + endereco;
+      }
+    }
+
+    function calculateShipping() {
+      const cep = document.getElementById('cepInput').value.trim();
+      if (!cep) {
+        alert('Por favor, informe seu CEP ou bairro.');
+        return;
+      }
+      atualizarMapaPorEndereco(cep);
+      atualizarCalculoFreteRealtime(cep);
+    }
+
+    function atualizarCalculoFreteRealtime(localizacao) {
+      // Cálculo dinâmico em tempo real conforme bairro
+      const locLower = localizacao.toLowerCase();
+      let tempoMin = '40 a 60 min';
+      let valorFrete = 5.00;
+
+      if (locLower.includes('cajueiro')) {
+        tempoMin = '30 a 45 min (Rota Próxima)';
+        valorFrete = 4.50;
+      } else if (locLower.includes('pituba') || locLower.includes('itaigara')) {
+        tempoMin = '35 a 50 min';
+        valorFrete = 5.00;
+      } else if (locLower.includes('barra') || locLower.includes('ondina')) {
+        tempoMin = '45 a 60 min';
+        valorFrete = 6.00;
+      }
+
+      // Desconto de kit
+      if (state.targetPackSize >= 12) {
+        state.shippingCost = 0.00;
+      } else if (state.targetPackSize === 6) {
+        state.shippingCost = valorFrete * 0.5;
+      } else {
+        state.shippingCost = valorFrete;
+      }
+
+      // Atualizar exibição dos cards
+      const expressP = document.getElementById('shipNoticeExpressDesc');
+      if (expressP) {
+        expressP.innerHTML = `Chega hoje em <strong>${tempoMin}</strong> em bolsa térmica com gelo lacrado para <em>${localizacao}</em>.`;
+      }
+      const expressPrice = document.getElementById('priceDisplayExpress');
+      if (expressPrice) {
+        expressPrice.textContent = 'R$ ' + state.shippingCost.toFixed(2).replace('.', ',');
+      }
+
+      updateOrderPreview();
+    }
+
+    function onPaymentChange() {
+      const paymentVal = document.getElementById('custPayment').value;
+      const trocoContainer = document.getElementById('trocoContainer');
+      const btnMp = document.getElementById('btnMercadoPago');
+      const btnWhatsapp = document.getElementById('btnWhatsappOrder');
+      const btnWhatsappText = document.getElementById('btnWhatsappText');
+
+      if (paymentVal.includes('Dinheiro')) {
+        trocoContainer.style.display = 'block';
+      } else {
+        trocoContainer.style.display = 'none';
+      }
+
+      // Se for pagamento online (Pix ou Cartão), exibe o botão do Mercado Pago em destaque
+      const isOnlinePayment = paymentVal.includes('Online') || paymentVal.includes('Pix (Chave Automática)');
+      const mpWarningCard = document.getElementById('mpWarningCard');
+      const mpLockedValueBadge = document.getElementById('mpLockedValueBadge');
+      const btnMpText = document.getElementById('btnMpText');
+
+      // Calcular valor atual
+      let sub = 0;
+      state.boxItems.forEach(it => { sub += state.prices[it] || 18.00; });
+      const disc = sub * (state.discountPercent / 100);
+      const curTotal = sub - disc + state.shippingCost;
+      const totalStr = `R$ ${curTotal.toFixed(2).replace('.', ',')}`;
+
+      if (isOnlinePayment) {
+        btnMp.style.display = 'flex';
+        if (mpWarningCard) mpWarningCard.style.display = 'block';
+        if (mpLockedValueBadge) mpLockedValueBadge.textContent = totalStr;
+        if (btnMpText) btnMpText.textContent = `Pagar ${totalStr} no Mercado Pago ➔`;
+        btnWhatsappText.textContent = 'Ou Enviar Pedido via WhatsApp';
+        btnWhatsapp.style.background = 'rgba(255,255,255,0.08)';
+        btnWhatsapp.style.color = '#FFF';
+        btnWhatsapp.style.border = '1px solid var(--surface-border)';
+      } else {
+        btnMp.style.display = 'none';
+        if (mpWarningCard) mpWarningCard.style.display = 'none';
+        btnWhatsappText.textContent = 'Confirmar Pedido para Entrega via WhatsApp ➔';
+        btnWhatsapp.style.background = '#25D366';
+        btnWhatsapp.style.color = '#032712';
+        btnWhatsapp.style.border = 'none';
+      }
+
+      updateOrderPreview();
+    }
+
+    function toggleTrocoInput(show) {
+      document.getElementById('trocoValorBox').style.display = show ? 'block' : 'none';
+      updateOrderPreview();
+    }
+
+    // Integração Checkout Mercado Pago
+    function processMercadoPagoPayment() {
+      const name = document.getElementById('custName').value.trim() || 'Cliente';
+      const address = document.getElementById('custAddress').value.trim() || 'Endereço não informado';
+      const paymentMethod = document.getElementById('custPayment').value;
+
+      // Calcular valor final
+      let subtotal = 0;
+      state.boxItems.forEach(item => {
+        subtotal += state.prices[item] || 18.00;
+      });
+      const discountValue = subtotal * (state.discountPercent / 100);
+      const total = subtotal - discountValue + state.shippingCost;
+
+      // Modal informativo do Mercado Pago
+      const isPix = paymentMethod.includes('Pix');
+      const methodLabel = isPix ? 'PIX Mercado Pago (QR Code Dinâmico)' : 'Cartão de Crédito/Débito (Mercado Pago)';
+
+      const confirmMsg = 
+        `💳 INICIANDO CHECKOUT MERCADO PAGO\n` +
+        `----------------------------------------\n` +
+        `Cliente: ${name}\n` +
+        `Forma de Pagamento: ${methodLabel}\n` +
+        `Total a Pagar: R$ ${total.toFixed(2).replace('.', ',')}\n\n` +
+        `Deseja abrir a tela de pagamento seguro do Mercado Pago para gerar seu ${isPix ? 'QR Code Pix' : 'pagamento'}?`;
+
+      if (confirm(confirmMsg)) {
+        registrarPedidoNoAdmin('Mercado Pago Online');
+        // Link Oficial do Mercado Pago
+        const baseMpLink = localStorage.getItem('acai_mp_link') || `https://link.mercadopago.com.br/acainagarrafamarcos`; 
+        const valorFormatado = total.toFixed(2);
+
+        // Copia automaticamente o valor e a identificação para a área de transferência do cliente
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(valorFormatado).catch(() => {});
+        }
+        
+        // Também notifica o atendente no WhatsApp com status de "Aguardando Pagamento Mercado Pago" com o valor exato registrado
+        const summaryText = generateOrderSummaryText() + `\n\n⚡ *STATUS:* Checkout iniciado no Mercado Pago (${methodLabel}) com VALOR EXATO: R$ ${total.toFixed(2).replace('.', ',')}.`;
+        const phone = "5575998912286";
+        const urlWa = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(summaryText)}`;
+
+        // Abre o link oficial limpo (evitando 404)
+        window.open(baseMpLink, '_blank');
+        setTimeout(() => {
+          window.open(urlWa, '_blank');
+        }, 1200);
+      }
+    }
+
+    function generateOrderSummaryText() {
       const name = document.getElementById('custName').value || 'Cliente';
-      const phone = document.getElementById('custPhone').value || '';
       const address = document.getElementById('custAddress').value || 'Endereço a combinar';
       const payment = document.getElementById('custPayment').value;
+
+      // Tratamento de troco para dinheiro
+      let paymentDetails = payment;
+      if (payment.includes('Dinheiro')) {
+        const precisaTroco = document.querySelector('input[name="precisaTroco"]:checked')?.value;
+        if (precisaTroco === 'sim') {
+          const valorTroco = document.getElementById('trocoParaValor').value.trim() || 'A informar';
+          paymentDetails += ` (⚠️ Levar troco para: ${valorTroco})`;
+        } else {
+          paymentDetails += ` (Sem necessidade de troco / Dinheiro trocado)`;
+        }
+      }
 
       const counts = {};
       state.boxItems.forEach(item => {
@@ -2019,157 +3188,182 @@
       });
 
       let subtotal = 0;
-      const itens = [];
       let itemsListText = '';
-
       for (const [flavor, qty] of Object.entries(counts)) {
-        const unit = state.prices[flavor] || 18.00;
-        const cost = unit * qty;
+        const cost = (state.prices[flavor] || 18.00) * qty;
         subtotal += cost;
-        itens.push({ nome: flavor, quantidade: qty, precoUnitario: unit });
-        itemsListText += `• ${qty}x ${flavor} (R$ ${cost.toFixed(2)})\n`;
+        itemsListText += `• ${qty}x ${flavor} (R$ ${cost.toFixed(2).replace('.', ',')})\n`;
       }
 
       const discountValue = subtotal * (state.discountPercent / 100);
       const total = subtotal - discountValue + state.shippingCost;
+      const shippingText = state.shippingCost === 0 ? 'GRÁTIS' : `R$ ${state.shippingCost.toFixed(2).replace('.', ',')}`;
 
-      const whatsappText = 
+      const template = 
 `🍇 *NOVO PEDIDO - AÇAÍ NA GARRAFA* 🍇
 -----------------------------------
 📦 *PRODUTO:* Pack ${state.targetPackSize} Garrafas (500ml)
 ${itemsListText}
-🛵 *MÉTODO DE ENVIO:* Entrega Térmica Expressa
-📍 *ENDEREÇO:* ${address}
+🛵 *MÉTODO DE ENVIO:* ${state.shippingMethodLabel}
+📍 *LOCAL / ENDEREÇO:* ${address}
 👤 *CLIENTE:* ${name}
 
 💰 *RESUMO FINANCEIRO:*
 • Subtotal: R$ ${subtotal.toFixed(2).replace('.', ',')}
 • Desconto Pack (${state.discountPercent}%): -R$ ${discountValue.toFixed(2).replace('.', ',')}
-• Taxa Térmica: R$ ${state.shippingCost.toFixed(2).replace('.', ',')}
+• Taxa de Envio Térmico: ${shippingText}
 👉 *TOTAL A PAGAR: R$ ${total.toFixed(2).replace('.', ',')}*
-💳 *FORMA DE PAGAMENTO:* ${payment}
+💳 *FORMA DE PAGAMENTO:* ${paymentDetails}
 
 -----------------------------------
-_Pedido gravado no banco SQLite e gerado pelo site._`;
+_Pedido gerado automaticamente pelo site._`;
 
-      return {
-        nome: name,
-        whatsapp: phone,
-        endereco: address,
-        formaPagamento: payment,
-        tamanhoPack: state.targetPackSize,
-        subtotal: subtotal,
-        desconto: discountValue,
-        taxaFrete: state.shippingCost,
-        total: total,
-        itens: itens,
-        payloadWhatsapp: whatsappText
-      };
+      return template;
     }
 
     function updateOrderPreview() {
-      const order = generateOrderData();
-      document.getElementById('orderPreviewText').textContent = order.payloadWhatsapp;
+      const preview = document.getElementById('orderPreviewText');
+      if (preview) preview.textContent = generateOrderSummaryText();
     }
 
-    ['custName', 'custPhone', 'custAddress', 'custPayment'].forEach(id => {
-      const elem = document.getElementById(id);
-      if (elem) elem.addEventListener('input', updateOrderPreview);
+    
+    // Gravar pedido localmente para sincronização automática com o Painel Admin
+    
+    // Conexão Real-Time da Loja com o Painel Admin
+    const realtimeLojaChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('acai_realtime_hub') : null;
+
+    // Escuta em tempo real se o administrador mudou algum aviso de turno/frete
+    if (realtimeLojaChannel) {
+      realtimeLojaChannel.onmessage = (event) => {
+        if (event.data && event.data.type === 'AVISOS_ATUALIZADOS') {
+          aplicarAvisosCustomizados();
+          console.log('⚡ Avisos de entrega atualizados em tempo real pelo administrador!');
+        }
+      };
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key && (e.key.startsWith('acai_notice_') || e.key === 'acai_sync_signal')) {
+        aplicarAvisosCustomizados();
+      }
     });
 
-    // Enviar Pedido: Grava na API SQLite e abre o WhatsApp
-    async function sendOrderToWhatsApp() {
-      const order = generateOrderData();
+    // Auto-checagem de avisos a cada 2 segundos
+    setInterval(() => {
+      aplicarAvisosCustomizados();
+    }, 2000);
 
+    function registrarPedidoNoAdmin(paymentMethodUsed) {
       try {
-        const resp = await fetch('/api/pedidos', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(order)
+        const name = document.getElementById('custName').value.trim() || 'Cliente';
+        const address = document.getElementById('custAddress').value.trim() || 'Retirada ou Endereço Informado';
+        
+        let subtotal = 0;
+        state.boxItems.forEach(item => {
+          subtotal += state.prices[item] || 18.00;
         });
-        const result = await resp.json();
-        console.log('Pedido salvo no SQLite com ID:', result.pedidoId);
-      } catch (e) {
-        console.warn('Executando modo cliente offline:', e);
-      }
+        const discountValue = subtotal * (state.discountPercent / 100);
+        const total = subtotal - discountValue + state.shippingCost;
 
-      const phone = "5571999999999";
-      const encodedMsg = encodeURIComponent(order.payloadWhatsapp);
+        const novoPedido = {
+          id: Math.floor(Math.random() * 899 + 100),
+          nome_cliente: name,
+          tamanho_pack: state.targetPackSize || state.boxItems.length || 1,
+          capacidade_garrafa: state.selectedSize || "500ml",
+          endereco_entrega: address,
+          forma_pagamento: paymentMethodUsed,
+          total: total,
+          status: "recebido",
+          metodo_envio: state.shippingMethodLabel || "Entrega Térmica",
+          criado_em: "Hoje às " + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+        };
+
+        const pedidosExistentes = JSON.parse(localStorage.getItem('acai_loja_pedidos') || '[]');
+        pedidosExistentes.unshift(novoPedido);
+        localStorage.setItem('acai_loja_pedidos', JSON.stringify(pedidosExistentes));
+        localStorage.setItem('acai_sync_signal', Date.now());
+
+        // DISPARO EM TEMPO REAL INSTANTÂNEO PARA O PAINEL ADMIN
+        if (typeof BroadcastChannel !== 'undefined') {
+          new BroadcastChannel('acai_realtime_hub').postMessage({
+            type: 'NOVO_PEDIDO',
+            pedido: novoPedido
+          });
+        }
+
+        // Tentar enviar para API SQLite caso servidor esteja ligado
+        fetch('/api/pedidos', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(novoPedido)
+        }).catch(() => {});
+      } catch(e) {
+        console.log(e);
+      }
+    }
+
+    function sendOrderToWhatsApp() {
+      const payment = document.getElementById('custPayment').value;
+      registrarPedidoNoAdmin(payment);
+      const summaryText = generateOrderSummaryText();
+      const phone = "5575998912286";
+      const encodedMsg = encodeURIComponent(summaryText);
       const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodedMsg}`;
       window.open(url, '_blank');
-      closeCheckoutModal();
     }
 
-    // Modal B2B
-    function openB2BModal() {
-      document.getElementById('b2bModal').classList.add('open');
+    // Assinatura WhatsApp
+    function openSubscriptionWhatsApp() {
+      const text = 
+`🍇 *ADESÃO AO CLUBE DE ASSINATURA - AÇAÍ NA GARRAFA* 🍇
+-----------------------------------
+Olá! Quero ativar minha assinatura recorrente com 15% OFF permanente e frete grátis.
+📦 *Frequência desejada:* Semanal (6 garrafas)
+🛵 *Rota de Entrega Fria:* Toda segunda-feira de manhã
+🎁 *Brinde:* Quero resgatar minha Ecobag Térmica de boas-vindas!`;
+      const url = `https://api.whatsapp.com/send?phone=5575998912286&text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
     }
-    function closeB2BModal() {
-      document.getElementById('b2bModal').classList.remove('open');
+
+    // B2B WhatsApp
+    function sendB2BWhatsApp() {
+      const contact = document.getElementById('b2bContact').value || 'Não informado';
+      const company = document.getElementById('b2bCompany').value || 'Não informado';
+      const segment = document.getElementById('b2bSegment').value;
+      const volume = document.getElementById('b2bVolume').value;
+
+      const text = 
+`🏢 *INTERESSE EM REVENDA B2B / FOOD SERVICE* 🏢
+-----------------------------------
+👤 *Responsável:* ${contact}
+🏢 *Empresa / CNPJ:* ${company}
+📍 *Segmento:* ${segment}
+📦 *Giro Semanal Estimado:* ${volume}
+
+Gostaria de receber a Tabela de Preços de Atacado e informações sobre o freezer consignado / display de balcão.`;
+
+      const url = `https://api.whatsapp.com/send?phone=5575998912286&text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
     }
-    async function submitB2BForm() {
-      const data = {
-        nome: document.getElementById('b2bName').value,
-        whatsapp: document.getElementById('b2bPhone').value,
-        empresa: document.getElementById('b2bCompany').value,
-        estimativa: document.getElementById('b2bEst').value
-      };
 
-      if (!data.nome || !data.whatsapp) {
-        alert('Por favor, preencha o Nome e o WhatsApp!');
-        return;
-      }
+    // Inicialização da Box
+    state.boxItems = [
+      'Tradicional com Banana',
+      'Tradicional com Banana',
+      'High Protein com Whey'
+    ];
+    updateBuilderUI();
 
-      try {
-        await fetch('/api/b2b', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
+    // Event listeners para atualização em tempo real
+    ['custName', 'custAddress', 'custPayment', 'trocoParaValor'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', () => {
+          updateOrderPreview();
+          if (id === 'custName') localStorage.setItem('acai_cust_name', el.value);
+          if (id === 'custAddress') localStorage.setItem('acai_cust_address', el.value);
         });
-        alert('Dados salvos no SQLite com sucesso! Redirecionando para a equipe comercial...');
-      } catch (err) {
-        console.log('Fallback B2B');
       }
-
-      const msg = `Olá! Meu nome é ${data.nome} da empresa ${data.empresa || 'Parceiro'}. Gostaria de solicitar a tabela oficial B2B de Revenda (Estimativa: ${data.estimativa}).`;
-      window.open(`https://wa.me/5571999999999?text=${encodeURIComponent(msg)}`, '_blank');
-      closeB2BModal();
-    }
-
-    // Simulação de frete via API
-    async function calculateShipping() {
-      const cep = document.getElementById('cepInput').value.trim();
-      if (!cep) {
-        alert('Por favor, informe seu CEP ou bairro.');
-        return;
-      }
-
-      try {
-        const res = await fetch('/api/frete/simular', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ cep, packSize: state.targetPackSize })
-        });
-        const data = await res.json();
-        state.shippingCost = data.entregaExpressa.valor;
-        document.getElementById('shippingExpressPrice').textContent = data.entregaExpressa.valor === 0 ? 'GRÁTIS' : `R$ ${data.entregaExpressa.valor.toFixed(2).replace('.', ',')}`;
-        document.getElementById('shippingTimeDesc').textContent = data.entregaExpressa.prazo;
-        alert(`Frete atualizado com o SQLite para "${cep}":\n🛵 Entrega Expressa: R$ ${data.entregaExpressa.valor.toFixed(2).replace('.', ',')}\n📍 Click & Collect: GRÁTIS`);
-        updateBuilderUI();
-      } catch (e) {
-        alert(`Calculado para "${cep}":\n🛵 Entrega Expressa Térmica: R$ 5,00 (40-60 min)\n📍 Click & Collect: GRÁTIS`);
-      }
-    }
-
-    // Inicialização ao carregar a página
-    document.addEventListener('DOMContentLoaded', () => {
-      loadProductsFromDB('all');
-      state.boxItems = [
-        'Tradicional Cremoso',
-        'Tradicional Cremoso',
-        'High Protein Turbo'
-      ];
-      updateBuilderUI();
     });
   </script>
 </body>

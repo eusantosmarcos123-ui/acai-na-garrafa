@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gabarito de Rótulos Gráficos - Açaí na Garrafa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: #110214;
+      color: #FFF;
+      font-family: 'Outfit', sans-serif;
+      margin: 0;
+      padding: 30px 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .no-print {
+      background: #1c0621;
+      border: 1px solid #441752;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .btn-print {
+      background: #00E599;
+      color: #000;
+      border: none;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    .btn-print:hover {
+      background: #00ffaa;
+      transform: translateY(-2px);
+    }
+    
+    /* GABARITO DE RÓTULO (500ml - Proporção Real de Impressão) */
+    .rotulo-card {
+      background: #08000a;
+      border: 2px dashed #00E599;
+      border-radius: 14px;
+      margin-bottom: 35px;
+      padding: 25px;
+      position: relative;
+    }
+    .rotulo-tag {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: #00E599;
+      color: #000;
+      font-weight: 800;
+      padding: 2px 12px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .rotulo-grid {
+      display: grid;
+      grid-template-columns: 2fr 2.5fr 2fr;
+      gap: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 20px;
+      background: radial-gradient(circle at center, #1b0422 0%, #0c0110 100%);
+    }
+
+    /* COLUNA 1: INFORMAÇÃO NUTRICIONAL (PADRÃO ANVISA RDC 429) */
+    .nutri-col {
+      border-right: 1px dashed rgba(255,255,255,0.15);
+      padding-right: 15px;
+      font-size: 0.78rem;
+    }
+    .nutri-header {
+      font-weight: 800;
+      border-bottom: 2px solid #FFF;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+    .nutri-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+    }
+    .nutri-table td {
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nutri-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: #00E599;
+    }
+    .ingredientes-box {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: #b5a4b9;
+      line-height: 1.4;
+    }
+    
+    /* COLUNA 2: FRENTE PRINCIPAL DA GARRAFA */
+    .front-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 15px;
+    }
+    .front-col img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 2px solid #00E599;
+      box-shadow: 0 0 20px rgba(0, 229, 153, 0.4);
+      margin-bottom: 12px;
+    }
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+    .brand-blend {
+      font-size: 0.95rem;
+      color: #00E599;
+      font-weight: 700;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .badge-clean {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(0,229,153,0.15);
+      border: 1px solid #00E599;
+      color: #00E599;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .volume-info {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin-top: 12px;
+      color: #FFF;
+      font-family: 'Space Grotesk', monospace;
+    }
+
+    /* COLUNA 3: RITUAL, VALIDADE & QR CODE */
+    .ritual-col {
+      border-left: 1px dashed rgba(255,255,255,0.15);
+      padding-left: 15px;
+      font-size: 0.76rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .step-item {
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .step-item strong {
+      color: #00E599;
+    }
+    .validade-box {
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      padding: 8px;
+      margin-top: 10px;
+      font-size: 0.72rem;
+    }
+
+    @media print {
+      body {
+        background: #FFF;
+        color: #000;
+        padding: 0;
+      }
+      .no-print {
+        display: none;
+      }
+      .rotulo-card {
+        border: 1px solid #000;
+        page-break-inside: avoid;
+        margin-bottom: 20px;
+        background: #FFF;
+      }
+      .rotulo-grid {
+        background: #FFF;
+        color: #000;
+        border-color: #ccc;
+      }
+      .nutri-header {
+        border-bottom-color: #000;
+      }
+      .nutri-col, .ritual-col {
+        border-color: #aaa;
+      }
+      .nutri-table td:last-child, .brand-blend, .badge-clean, .step-item strong {
+        color: #008f5d;
+      }
+      .volume-info {
+        color: #000;
+      }
+      .ingredientes-box {
+        color: #444;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="no-print">
+      <div>
+        <h2 style="margin: 0 0 6px 0; color: #00E599;">🖨️ Gabarito Técnico para Gráfica & Adesivagem</h2>
+        <p style="margin: 0; color: #a595aa; font-size: 0.88rem;">Formatado com Informação Nutricional Obrigatória (ANVISA RDC 429), medidas em cm e instruções de corte com sangria.</p>
+      </div>
+      <div>
+        <button class="btn-print" onclick="window.print()">Imprimir Rótulos / Salvar PDF</button>
+      </div>
+    </div>
+
+    <!-- RÓTULO 1: 500ml TRADICIONAL CREMOSO -->
+    <div class="rotulo-card">
+      <div class="rotulo-tag">Garrafa 500ml • Dimensão do Rótulo: 18cm x 7.5cm (Sangria 2mm)</div>
+      <div class="rotulo-grid">
+        <!-- Col 1 -->
+        <div class="nutri-col">
+          <div class="nutri-header">Informação Nutricional</div>
+          <p style="font-size: 0.68rem; margin: 0 0 6px 0; color: #a595aa;">Porção: 100g (Aprox. 1/5 da garrafa)</p>
+          <table class="nutri-table">
+            <tr><td>Valor Energético</td><td>118 kcal</td></tr>
+            <tr><td>Carboidratos</td><td>16g</td></tr>
+            <tr><td>Açúcares Totais</td><td>9g (Frutose)</td></tr>
+            <tr><td>Proteínas</td><td>2.1g</td></tr>
+            <tr><td>Gorduras Totais</td><td>4.8g</td></tr>
+            <tr><td>Gorduras Saturadas</td><td>1.2g</td></tr>
+            <tr><td>Fibra Alimentar</td><td>4.2g</td></tr>
+            <tr><td>Sódio</td><td>18mg</td></tr>
+          </table>
+          <div class="ingredientes-box">
+            <strong>INGREDIENTES:</strong> Polpa de açaí pura orgânica pasteurizada (14%+ de sólidos), água purificada, estévia nobre e banana orgânica. <strong>NÃO CONTÉM GLÚTEN. SEM LACTOSE. ZERO XAROPES QUÍMICOS.</strong>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="front-col">
+          <img src="logo-premium-nova.jpg" alt="Logo Açaí na Garrafa">
+          <h1 class="brand-title">AÇAÍ NA GARRAFA</h1>
+          <div class="brand-blend">Tradicional Puro 14%+</div>
+          <span class="badge-clean">🌿 100% CLEAN LABEL • COLD CHAIN</span>
+          <div class="volume-info">CONTEÚDO LÍQUIDO: 500ml</div>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="ritual-col">
+          <div>
+            <div style="font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">Ritual de Consumo:</div>
+            <div class="step-item"><strong>1. Descongelar:</strong> 15 a 20 min em temp. ambiente ou água corrente.</div>
+            <div class="step-item"><strong>2. Agitar:</strong> Agite com energia por 10 segundos na garrafa.</div>
+            <div class="step-item"><strong>3. Degustar:</strong> Textura cremosa perfeita direto da garrafa ou na tigela!</div>
+          </div>
+          <div class="validade-box">
+            <div><strong>Conservação:</strong> Manter congelado a -18°C.</div>
+            <div><strong>Validade Congelado:</strong> 180 dias.</div>
+            <div><strong>Após Aberto:</strong> Consumir em até 24 horas.</div>
+            <div style="margin-top: 4px; color: #00E599; font-weight: 700;">WhatsApp Oficial: (75) 99891-2286</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RÓTULO 2: 500ml HIGH PROTEIN TURBO -->
+    <div class="rotulo-card">
+      <div class="rotulo-tag">Garrafa 500ml (Linha Fitness/Whey) • Dimensão: 18cm x 7.5cm</div>
+      <div class="rotulo-grid">
+        <!-- Col 1 -->
+        <div class="nutri-col">
+          <div class="nutri-header">Informação Nutricional</div>
+          <p style="font-size: 0.68rem; margin: 0 0 6px 0; color: #a595aa;">Porção: 100g (Garrafa completa = 25g de Proteína)</p>
+          <table class="nutri-table">
+            <tr><td>Valor Energético</td><td>138 kcal</td></tr>
+            <tr><td>Carboidratos</td><td>13g</td></tr>
+            <tr><td>Proteínas</td><td>5.1g</td></tr>
+            <tr><td>Gorduras Totais</td><td>4.2g</td></tr>
+            <tr><td>Fibra Alimentar</td><td>4.0g</td></tr>
+            <tr><td>BCAA Natural</td><td>4.8g</td></tr>
+          </table>
+          <div class="ingredientes-box">
+            <strong>INGREDIENTES:</strong> Polpa de açaí pura 14%+, isolado protéico (Whey Protein Isolado), pasta de amendoim integral tostada e estévia. <strong>CONTÉM DERIVADOS DO LEITE. NÃO CONTÉM GLÚTEN.</strong>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="front-col">
+          <img src="logo-premium-nova.jpg" alt="Logo Açaí na Garrafa">
+          <h1 class="brand-title">AÇAÍ NA GARRAFA</h1>
+          <div class="brand-blend" style="color: #00B4D8;">High Protein Turbo (25g Whey)</div>
+          <span class="badge-clean" style="border-color: #00B4D8; color: #00B4D8;">⚡ FORÇA & RECUPERAÇÃO PÓS-TREINO</span>
+          <div class="volume-info">CONTEÚDO LÍQUIDO: 500ml</div>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="ritual-col">
+          <div>
+            <div style="font-weight: 800; margin-bottom: 8px; text-transform: uppercase;">Ritual do Atleta:</div>
+            <div class="step-item"><strong>Pré/Pós Treino:</strong> Tire do freezer antes de ir para o treino.</div>
+            <div class="step-item"><strong>Pronto no Ponto:</strong> Chegue do treino e beba gelado cremoso!</div>
+            <div class="step-item"><strong>Nutrição Imediata:</strong> 25g de proteína pura sem conservantes.</div>
+          </div>
+          <div class="validade-box">
+            <div><strong>Conservação:</strong> -18°C congelado.</div>
+            <div><strong>Validade:</strong> 180 dias.</div>
+            <div style="margin-top: 4px; color: #00E599; font-weight: 700;">Pedidos & Recargas: (75) 99891-2286</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DICAS TÉCNICAS PARA A GRÁFICA -->
+    <div class="no-print" style="margin-top: 25px; border-left: 4px solid #00E599; display: block;">
+      <h3 style="margin-top: 0; color: #00E599;">📐 Especificações para Enviar à Gráfica:</h3>
+      <ul style="color: #a595aa; font-size: 0.88rem; line-height: 1.7; padding-left: 20px; margin-bottom: 0;">
+        <li><strong>Material Recomendado:</strong> Vinil Adesivo Bopp Fosco ou Transparente com Laminação Fosca (resistente a umidade e gelo -18°C sem soltar a cola).</li>
+        <li><strong>Garrafa 300ml:</strong> 15cm x 6.5cm</li>
+        <li><strong>Garrafa 500ml:</strong> 18cm x 7.5cm (o padrão exibido acima)</li>
+        <li><strong>Garrafa 1 Litro:</strong> 22cm x 9.5cm</li>
+        <li><strong>Sangria:</strong> Adicionar 2mm de margem em toda a borda antes do corte guilhotina.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

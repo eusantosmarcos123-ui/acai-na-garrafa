@@ -1,124 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
   <defs>
-    <!-- Fundo Preto Fosco Profundo -->
-    <radialGradient id="luxBg" cx="50%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#18041d" />
-      <stop offset="60%" stop-color="#0a010d" />
-      <stop offset="100%" stop-color="#030004" />
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#23052a"/>
+      <stop offset="60%" stop-color="#0e0212"/>
+      <stop offset="100%" stop-color="#050007"/>
     </radialGradient>
 
-    <!-- Gradiente Verde Esmeralda Neon Suave -->
-    <linearGradient id="emeraldNeon" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00FFA3" />
-      <stop offset="100%" stop-color="#00C47E" />
+    <!-- Neon Mint Accents -->
+    <linearGradient id="neonMintGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00FFAA"/>
+      <stop offset="50%" stop-color="#00E599"/>
+      <stop offset="100%" stop-color="#00A86B"/>
     </linearGradient>
 
-    <!-- Gradiente Prata / Titânio Escovado -->
-    <linearGradient id="silverGloss" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#555566" />
-      <stop offset="35%" stop-color="#FFFFFF" />
-      <stop offset="70%" stop-color="#888899" />
-      <stop offset="100%" stop-color="#444455" />
+    <!-- Silver / Platinum Glass -->
+    <linearGradient id="glassPlatinum" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#d1d5db" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#9ca3af" stop-opacity="0.6"/>
     </linearGradient>
 
-    <!-- Roxo Açaí Profundo -->
-    <linearGradient id="purpleRoyal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#4A0B52" />
-      <stop offset="100%" stop-color="#240228" />
+    <!-- Acai Pulp Gradient -->
+    <linearGradient id="acaiPulp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3d0a47"/>
+      <stop offset="50%" stop-color="#25042c"/>
+      <stop offset="100%" stop-color="#140118"/>
     </linearGradient>
 
-    <!-- Glow Suave de Estúdio -->
-    <filter id="studioGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="25" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <!-- Gold Accent for Luxury Subtitle -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+
+    <!-- Glow Filter -->
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
 
-    <filter id="softDrop" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="24" stdDeviation="30" flood-color="#000000" flood-opacity="0.9" />
+    <filter id="outerRingGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
   </defs>
 
-  <!-- Fundo 1:1 Quadrado com recorte limpo -->
-  <rect width="1000" height="1000" fill="url(#luxBg)" />
+  <!-- Background -->
+  <rect width="800" height="800" rx="40" fill="url(#bgGlow)"/>
 
-  <!-- Borda Circular Sutil de Precisão Geométrica -->
-  <circle cx="500" cy="500" r="455" fill="none" stroke="rgba(255, 255, 255, 0.04)" stroke-width="2" />
-  <circle cx="500" cy="500" r="445" fill="none" stroke="url(#emeraldNeon)" stroke-width="1.5" opacity="0.35" stroke-dasharray="6 14" />
+  <!-- Anel Externo de Luxo com Efeito Neon Menta -->
+  <circle cx="400" cy="350" r="240" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="4"/>
+  <circle cx="400" cy="350" r="230" fill="none" stroke="url(#neonMintGrad)" stroke-width="3" filter="url(#outerRingGlow)" opacity="0.9"/>
+  <circle cx="400" cy="350" r="215" fill="none" stroke="rgba(0, 229, 153, 0.2)" stroke-width="1.5" stroke-dasharray="6 8"/>
 
-  <!-- Halo de Luz Traseiro Atmosférico -->
-  <circle cx="500" cy="420" r="180" fill="#38063f" opacity="0.45" filter="url(#studioGlow)" />
+  <!-- Folhas de Açaizeiro Geométricas Esculpidas no Fundo da Garrafa -->
+  <g opacity="0.45" transform="translate(400, 350)">
+    <path d="M 0 0 C -60 -80 -120 -80 -160 -40 C -120 10 -60 10 0 0 Z" fill="url(#neonMintGrad)"/>
+    <path d="M 0 0 C 60 -80 120 -80 160 -40 C 120 10 60 10 0 0 Z" fill="url(#neonMintGrad)"/>
+    <path d="M 0 0 C -40 -120 -90 -160 -130 -140 C -110 -80 -50 -50 0 0 Z" fill="rgba(0,229,153,0.3)"/>
+    <path d="M 0 0 C 40 -120 90 -160 130 -140 C 110 -80 50 -50 0 0 Z" fill="rgba(0,229,153,0.3)"/>
+  </g>
 
-  <!-- EMBLEMA CENTRAL MINIMALISTA (A SILHUETA DE PRECISÃO DA GARRAFA & GOTA) -->
-  <g filter="url(#softDrop)">
+  <!-- Garrafa Silhueta de Vidro Sofisticada -->
+  <g transform="translate(400, 345)">
+    <!-- Corpo da Garrafa (Preenchimento Açaí Puro) -->
+    <!-- Tampa de Inox / Prata -->
+    <rect x="-32" y="-180" width="64" height="24" rx="6" fill="url(#glassPlatinum)" stroke="#FFF" stroke-width="1.5"/>
+    <rect x="-26" y="-156" width="52" height="12" rx="2" fill="#555"/>
+    
+    <!-- Gargalo e Ombros da Garrafa -->
+    <path d="
+      M -24 -144
+      L -24 -90
+      C -24 -60 -65 -40 -75 0
+      L -80 120
+      C -80 150 -50 160 0 160
+      C 50 160 80 150 80 120
+      L 75 0
+      C 65 -40 24 -60 24 -90
+      L 24 -144
+      Z" 
+      fill="url(#acaiPulp)" 
+      stroke="url(#glassPlatinum)" 
+      stroke-width="5"
+    />
 
-    <!-- Tampa de Alumínio Escovado Minimalista -->
-    <rect x="462" y="200" width="76" height="26" rx="6" fill="url(#silverGloss)" />
-    <rect x="474" y="226" width="52" height="18" fill="#1f1f26" />
+    <!-- Brilho Lateral do Vidro Refletindo Luz -->
+    <path d="
+      M -68 10
+      L -72 110
+      C -72 135 -50 148 -15 152
+      C -45 145 -62 130 -62 105
+      L -58 10
+      C -50 -25 -20 -48 -20 -80
+      L -20 -135
+      L -22 -135
+      C -22 -80 -52 -55 -68 10
+      Z" 
+      fill="url(#glassPlatinum)" 
+      opacity="0.75"
+    />
 
-    <!-- O Corpo da Garrafa Escultural -->
-    <!-- Curvatura Nórdica Minimalista: ombros largos, afunilando com elegância -->
-    <path d="M472,244 L528,244 C534,244 538,248 540,254 C554,290 590,320 615,355 C635,385 640,430 640,480 L640,620 C640,660 610,690 570,690 L430,690 C390,690 360,660 360,620 L360,480 C360,430 365,385 385,355 C410,320 446,290 460,254 C462,248 466,244 472,244 Z" 
-          fill="url(#purpleRoyal)" 
-          stroke="rgba(255, 255, 255, 0.15)" 
-          stroke-width="2" />
-
-    <!-- Reflexo de Vidro Lateral Ultrafino -->
-    <path d="M380,365 C372,400 372,600 380,635 C385,615 386,390 380,365 Z" fill="#FFFFFF" opacity="0.22" />
-
-    <!-- GOTA BOTÂNICA CENTRAL EM VERDE ESMERALDA NEON (PUREZA E ENERGIA DA FRUTA) -->
-    <!-- Símbolo icônico gravado no centro do frasco -->
-    <g transform="translate(500, 480)">
-      <!-- Gota externa geométrica -->
-      <path d="M0,-95 C55,-35 85,15 85,70 C85,120 47,155 0,155 C-47,155 -85,120 -85,70 C-85,15 -55,-35 0,-95 Z" 
-            fill="url(#emeraldNeon)" 
-            filter="url(#studioGlow)" 
-            opacity="0.9" />
-
-      <!-- Recorte orgânico interno negativo (Folha / Espírito do Açaí) -->
-      <path d="M0,-50 C28,-15 45,15 45,45 C45,75 25,95 0,95 C-25,95 -45,75 -45,45 C-45,15 -28,-15 0,-50 Z" 
-            fill="#18041d" />
-
-      <!-- Nervura de precisão -->
-      <path d="M0,-35 L0,70" stroke="url(#emeraldNeon)" stroke-width="3" stroke-linecap="round" opacity="0.8" />
+    <!-- Selo Central: Gota de Açaí Pura com Emblema Menta Neon -->
+    <g transform="translate(0, 45)">
+      <!-- Gota Externa Neon -->
+      <path d="
+        M 0 -48
+        C -32 0 -36 30 0 48
+        C 36 30 32 0 0 -48
+        Z" 
+        fill="rgba(0, 229, 153, 0.15)"
+        stroke="url(#neonMintGrad)" 
+        stroke-width="3"
+        filter="url(#neonGlow)"
+      />
+      
+      <!-- Gota Interna Açaí Nobre -->
+      <path d="
+        M 0 -34
+        C -20 0 -22 20 0 34
+        C 22 20 20 0 0 -34
+        Z" 
+        fill="url(#neonMintGrad)"
+      />
+      <!-- Ponto de luz na gota -->
+      <ellipse cx="-5" cy="5" rx="4" ry="7" transform="rotate(-25, -5, 5)" fill="#FFF" opacity="0.8"/>
     </g>
 
-    <!-- Floco / Micro-Estrela de Frescor Gelado -->
-    <circle cx="590" cy="580" r="3" fill="#FFFFFF" opacity="0.8" />
-    <circle cx="410" cy="560" r="2.5" fill="#00FFA3" opacity="0.7" />
-    <circle cx="425" cy="400" r="3" fill="#FFFFFF" opacity="0.6" />
+    <!-- Gotículas de Condensação Térmica (-18°C Frio Puro) -->
+    <circle cx="45" cy="40" r="3.5" fill="#FFF" opacity="0.6"/>
+    <circle cx="55" cy="65" r="2" fill="#FFF" opacity="0.7"/>
+    <circle cx="38" cy="85" r="3" fill="#FFF" opacity="0.5"/>
+    <circle cx="-50" cy="70" r="2.5" fill="#FFF" opacity="0.6"/>
+    <circle cx="-42" cy="95" r="3.5" fill="#FFF" opacity="0.5"/>
   </g>
 
-  <!-- LOGOTIPO EM TIPOGRAFIA GEOMÉTRICA DE LUXO -->
-  <!-- Espaçamento nobre (tracking amplo) estilo marcas suecas / americanas premium -->
-  <g text-anchor="middle">
-    <!-- Nome Principal -->
-    <text x="500" y="785" 
-          font-family="'Space Grotesk', 'Plus Jakarta Sans', -apple-system, sans-serif" 
-          font-size="46" 
-          font-weight="800" 
-          fill="#FFFFFF" 
-          letter-spacing="12">
-      A Ç A Í
-    </text>
+  <!-- Tipografia Oficial Elegante da Marca -->
+  <!-- Título Principal -->
+  <text x="400" y="650" text-anchor="middle" font-family="'Outfit', 'Montserrat', 'Helvetica Neue', sans-serif" font-size="38" font-weight="900" letter-spacing="8" fill="#FFFFFF">
+    AÇAÍ NA GARRAFA
+  </text>
 
-    <!-- Sobrenome / Conceito da Garrafa -->
-    <text x="500" y="830" 
-          font-family="'Plus Jakarta Sans', sans-serif" 
-          font-size="20" 
-          font-weight="700" 
-          fill="url(#emeraldNeon)" 
-          letter-spacing="14">
-      NA GARRAFA
-    </text>
+  <!-- Barra Decorativa com Linhas de Ouro e Verde Menta -->
+  <line x1="260" y1="675" x2="360" y2="675" stroke="url(#neonMintGrad)" stroke-width="2.5"/>
+  <circle cx="400" cy="675" r="4.5" fill="url(#neonMintGrad)" filter="url(#neonGlow)"/>
+  <line x1="440" y1="675" x2="540" y2="675" stroke="url(#neonMintGrad)" stroke-width="2.5"/>
 
-    <!-- Selo de Pureza Funcional -->
-    <text x="500" y="875" 
-          font-family="'Plus Jakarta Sans', sans-serif" 
-          font-size="11" 
-          font-weight="600" 
-          fill="rgba(255, 255, 255, 0.4)" 
-          letter-spacing="5">
-      PURE CRAFT • COLD CHAIN • D2C
-    </text>
-  </g>
+  <!-- Subtítulo de Posicionamento Clean Label & Cold Chain -->
+  <text x="400" y="708" text-anchor="middle" font-family="'Outfit', 'Montserrat', sans-serif" font-size="14" font-weight="700" letter-spacing="4.5" fill="url(#neonMintGrad)">
+    PREMIUM COLD-CHAIN • CLEAN LABEL
+  </text>
+  
+  <text x="400" y="730" text-anchor="middle" font-family="'Outfit', sans-serif" font-size="11" font-weight="500" letter-spacing="3" fill="rgba(255,255,255,0.45)">
+    POLPA NOBRE 14%+ SOLID • ZERO ADITIVOS
+  </text>
 </svg>

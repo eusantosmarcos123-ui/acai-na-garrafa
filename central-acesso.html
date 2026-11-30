@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central de Acesso Oficial - Açaí na Garrafa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #09010b;
+      color: #FFF;
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .hub-container {
+      max-width: 1050px;
+      width: 100%;
+      text-align: center;
+    }
+    .brand-header {
+      margin-bottom: 35px;
+    }
+    .brand-logo-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid #00E599;
+      box-shadow: 0 0 30px rgba(0, 229, 153, 0.4);
+      object-fit: cover;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    p.lead {
+      color: #9e8fa3;
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+    .phase-complete-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 14px;
+      background: rgba(0,229,153,0.15);
+      border: 1px solid #00E599;
+      color: #00E599;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 35px;
+      text-align: left;
+    }
+    .hub-card {
+      background: #140318;
+      border: 1px solid #360f3f;
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: #FFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .hub-card:hover {
+      transform: translateY(-6px);
+      border-color: #00E599;
+      box-shadow: 0 12px 36px rgba(0, 229, 153, 0.2);
+    }
+    .hub-card.featured {
+      border-color: #00E599;
+      background: radial-gradient(circle at top right, rgba(0,229,153,0.12), #140318 70%);
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(0, 229, 153, 0.15);
+      color: #00E599;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .card-desc {
+      font-size: 0.88rem;
+      color: #a797ac;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .card-action {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #00E599;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .footer-credits {
+      margin-top: 45px;
+      font-size: 0.85rem;
+      color: #66526c;
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-container">
+    <div class="brand-header">
+      <img src="logo-premium-nova.jpg" alt="Açaí na Garrafa" class="brand-logo-img">
+      <h1>AÇAÍ NA GARRAFA</h1>
+      <p class="lead">Central Operacional, E-commerce D2C e Materiais da Marca de Marcos Vinícius dos Santos.</p>
+      <span class="phase-complete-badge">✅ TODAS AS 6 FASES CONCLUÍDAS COM SUCESSO</span>
+    </div>
+
+    <div class="hub-grid">
+      <!-- 1. Loja Virtual D2C -->
+      <a href="index.html" class="hub-card featured">
+        <div>
+          <div class="card-icon"><i data-lucide="shopping-cart"></i></div>
+          <div class="card-title">Loja Virtual D2C</div>
+          <div class="card-desc">Cardápio completo, montador de box (1, 4, 6 e 12 un), simulador de frete térmico e checkout WhatsApp & Mercado Pago.</div>
+        </div>
+        <div class="card-action">Acessar Loja <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- 2. Painel Administrativo -->
+      <a href="painel-admin.html" class="hub-card featured">
+        <div>
+          <div class="card-icon" style="background: rgba(0, 180, 216, 0.15); color: #00B4D8;"><i data-lucide="layout-dashboard"></i></div>
+          <div class="card-title">Painel Administrativo</div>
+          <div class="card-desc">Gestão de pedidos em tempo real com som, controle de leads B2B, estoque e avisos de entrega customizáveis.</div>
+        </div>
+        <div class="card-action" style="color: #00B4D8;">Abrir Painel <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- 3. Gabarito de Rótulos ANVISA (FASE 6) -->
+      <a href="gabarito-rotulos.html" class="hub-card" style="border-color: #00E599;">
+        <div>
+          <div class="card-icon" style="background: rgba(0, 229, 153, 0.15); color: #00E599;"><i data-lucide="tag"></i></div>
+          <div class="card-title">Rótulos para Gráfica</div>
+          <div class="card-desc">Gabarito com medidas exatas em cm, tabela nutricional padrão ANVISA (RDC 429) e especificações para impressão.</div>
+        </div>
+        <div class="card-action">Ver Rótulos & Imprimir <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- 4. Guia de Publicação Online (FASE 6) -->
+      <a href="guia-publicacao-online.html" class="hub-card" style="border-color: #00B4D8;">
+        <div>
+          <div class="card-icon" style="background: rgba(0, 180, 216, 0.15); color: #00B4D8;"><i data-lucide="globe"></i></div>
+          <div class="card-title">Publicar Loja na Web</div>
+          <div class="card-desc">Instruções para subir o site no Netlify Drop ou Vercel em 1 minuto e gerar o link público para a bio do Instagram.</div>
+        </div>
+        <div class="card-action" style="color: #00B4D8;">Como Publicar <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- 5. Plano de Disparo WhatsApp (FASE 6) -->
+      <a href="plano-lancamento-whatsapp.html" class="hub-card" style="border-color: #FFB300;">
+        <div>
+          <div class="card-icon" style="background: rgba(255, 179, 0, 0.15); color: #FFB300;"><i data-lucide="send"></i></div>
+          <div class="card-title">Disparos de Lançamento</div>
+          <div class="card-desc">Copies prontas com botão de cópia com 1 clique para WhatsApp: amigos, atletas de crossfit e donos de academia.</div>
+        </div>
+        <div class="card-action" style="color: #FFB300;">Copiar Mensagens <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- 6. Galeria de Logos em Alta -->
+      <a href="galeria-fotos.html" class="hub-card">
+        <div>
+          <div class="card-icon" style="background: rgba(233, 30, 99, 0.15); color: #ff4081;"><i data-lucide="image"></i></div>
+          <div class="card-title">Galeria de Logos 3D & Vetor</div>
+          <div class="card-desc">Logotipo 3D renderizado em alta definição, versão vetorial SVG para faixas e símbolo minimalista para tampas.</div>
+        </div>
+        <div class="card-action" style="color: #ff4081;">Ver Imagens <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- 7. Cartaz PDV Imprimível -->
+      <a href="cartaz-pdv.html" class="hub-card">
+        <div>
+          <div class="card-icon" style="background: rgba(138, 43, 226, 0.15); color: #c084fc;"><i data-lucide="printer"></i></div>
+          <div class="card-title">Cartaz Display PDV</div>
+          <div class="card-desc">Material pronto para impressão em folha A4 para freezers parceiros em academias com QR Code do WhatsApp.</div>
+        </div>
+        <div class="card-action" style="color: #c084fc;">Imprimir Cartaz <i data-lucide="arrow-right"></i></div>
+      </a>
+
+      <!-- 8. Kit de Marketing & Stories -->
+      <a href="marketing-kit.html" class="hub-card">
+        <div>
+          <div class="card-icon" style="background: rgba(76, 175, 80, 0.15); color: #4caf50;"><i data-lucide="megaphone"></i></div>
+          <div class="card-title">Kit de Marketing</div>
+          <div class="card-desc">Roteiros de stories para Instagram, paleta de cores e modelo de proposta comercial para empresas parceiras.</div>
+        </div>
+        <div class="card-action" style="color: #4caf50;">Ver Kit <i data-lucide="arrow-right"></i></div>
+      </a>
+    </div>
+
+    <div class="footer-credits">
+      Açaí na Garrafa • Contato Oficial: (75) 99891-2286 • Salvador - BA
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

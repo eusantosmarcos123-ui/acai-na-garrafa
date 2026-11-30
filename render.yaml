@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: acai-na-garrafa
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/produtos
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_VERSION
+        value: 22.23.4
+      - key: ADMIN_SECRET_KEY
+        generateValue: true

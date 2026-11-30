@@ -94,6 +94,19 @@ db.serialize(() => {
     )
   `);
 
+  db.run(`
+    CREATE TABLE IF NOT EXISTS b2b_leads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      responsavel TEXT NOT NULL,
+      whatsapp TEXT NOT NULL,
+      empresa TEXT,
+      segmento TEXT,
+      estimativa_semanal TEXT,
+      status TEXT DEFAULT 'novo_contato',
+      criado_em DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+
   // 6. Tabela de Pontos de Retirada (Click & Collect)
   db.run(`
     CREATE TABLE IF NOT EXISTS pontos_retirada (

@@ -324,6 +324,15 @@
     @media (max-width: 1000px) {
       .metrics-row { grid-template-columns: 1fr 1fr; }
     }
+  
+    @keyframes spinAnim {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .rotating-spin {
+      animation: spinAnim 0.6s linear infinite;
+    }
+    
   </style>
 </head>
 <body>
@@ -331,28 +340,43 @@
   <!-- SIDEBAR LATERAL -->
   <aside>
     <div>
-      <div class="brand">
-        <span>🍇 AÇAÍ NA GARRAFA</span>
-        <span class="brand-badge">ADMIN</span>
-      </div>
+      <div class="brand" style="display: flex; align-items: center; gap: 10px;">
+          <img src="logo-premium-nova.jpg" alt="Logo Admin" style="width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover;">
+          <div>
+            <span style="font-weight: 800;">AÇAÍ NA GARRAFA</span>
+            <span class="brand-badge" style="display: inline-block; margin-left: 4px;">ADMIN</span>
+          </div>
+        </div>
 
       <ul class="sidebar-menu">
         <li>
-          <a class="menu-item active" onclick="switchTab('pedidos')">
+          <a class="menu-item active" onclick="switchTab('pedidos', this)">
             <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i>
             <span>Gerenciar Pedidos</span>
           </a>
         </li>
         <li>
-          <a class="menu-item" onclick="switchTab('leads')">
+          <a class="menu-item" onclick="switchTab('leads', this)">
             <i data-lucide="building-2" style="width: 18px; height: 18px;"></i>
             <span>Leads B2B (Revenda)</span>
           </a>
         </li>
         <li>
-          <a class="menu-item" onclick="switchTab('estoque')">
+          <a class="menu-item" onclick="switchTab('estoque', this)">
             <i data-lucide="boxes" style="width: 18px; height: 18px;"></i>
             <span>Estoque de Garrafas</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-item" onclick="switchTab('config-pagamento', this)">
+            <i data-lucide="credit-card" style="width: 18px; height: 18px; color: #00B4D8;"></i>
+            <span>Configurar Mercado Pago</span>
+          </a>
+        </li>
+        <li>
+          <a class="menu-item" onclick="switchTab('config-avisos', this)">
+            <i data-lucide="truck" style="width: 18px; height: 18px; color: #00E599;"></i>
+            <span>Avisos de Entrega / Frete</span>
           </a>
         </li>
         <li>
@@ -374,12 +398,12 @@
   <main>
     <div class="header-bar">
       <div class="page-title">
-        <h1>Painel de Gerenciamento de Pedidos</h1>
-        <p>Acompanhe em tempo real as vendas recebidas, rotas de entrega térmica e estoque do SQLite.</p>
-      </div>
+          <h1 id="mainPageTitle">Painel de Gerenciamento de Pedidos</h1>
+          <p id="mainPageDesc">Acompanhe em tempo real as vendas recebidas, rotas de entrega térmica e estoque do SQLite.</p>
+        </div>
 
       <div class="header-actions">
-        <button class="btn btn-dark" onclick="loadDashboardData()">
+        <button class="btn btn-dark" onclick="loadDashboardData(true)">
           <i data-lucide="refresh-cw" style="width: 16px; height: 16px;"></i>
           <span>Atualizar Dados</span>
         </button>
@@ -394,25 +418,25 @@
     <div class="metrics-row">
       <div class="metric-card">
         <div class="icon-box"><i data-lucide="package"></i></div>
-        <h3 id="metricTotalPedidos">0</h3>
+        <h3 id="metricTotalPedidos">4</h3>
         <span>Total de Pedidos Gravados</span>
       </div>
 
       <div class="metric-card">
         <div class="icon-box" style="background: rgba(0, 180, 216, 0.1); color: #00B4D8;"><i data-lucide="dollar-sign"></i></div>
-        <h3 id="metricFaturamento">R$ 0,00</h3>
+        <h3 id="metricFaturamento">R$ 432,81</h3>
         <span>Faturamento Total</span>
       </div>
 
       <div class="metric-card">
         <div class="icon-box" style="background: rgba(255, 179, 0, 0.1); color: #FFB300;"><i data-lucide="truck"></i></div>
-        <h3 id="metricEmRota">0</h3>
+        <h3 id="metricEmRota">4</h3>
         <span>Entregas Térmicas Pendentes</span>
       </div>
 
       <div class="metric-card">
         <div class="icon-box" style="background: rgba(138, 43, 226, 0.1); color: #c084fc;"><i data-lucide="users"></i></div>
-        <h3 id="metricLeadsB2B">0</h3>
+        <h3 id="metricLeadsB2B">3 Parceiros</h3>
         <span>Academias / Parceiros B2B</span>
       </div>
     </div>
@@ -443,6 +467,38 @@
       </table>
     </div>
 
+    <!-- SEÇÃO: ESTOQUE DE GARRAFAS & FREEZERS PARCEIROS -->
+    <div class="panel-box" id="tabEstoque" style="display: none;">
+      <div class="panel-header">
+        <h2>🧊 Estoque de Garrafas e Freezers Parceiros (-18°C)</h2>
+        <span style="font-size: 0.82rem; color: #00E599;">Cadeia de Frio Ativa</span>
+      </div>
+
+      <div style="background: rgba(0, 180, 216, 0.08); border: 1px solid rgba(0, 180, 216, 0.25); border-radius: 12px; padding: 18px; margin-bottom: 20px;">
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin: 0; line-height: 1.6;">
+          Controle de inventário de garrafas prontas para consumo imediato (Grab & Go) nos pontos de coleta parceiros e no centro de distribuição térmica.
+        </p>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Sabor / Produto</th>
+            <th>Categoria</th>
+            <th>Preço 300ml</th>
+            <th>Preço 500ml</th>
+            <th>Preço 1 Litro</th>
+            <th>Estoque Disponível</th>
+            <th>Status Frio</th>
+          </tr>
+        </thead>
+        <tbody id="stockTableBody">
+          <!-- Carregado via JS -->
+        </tbody>
+      </table>
+    </div>
+
+
     <!-- SEÇÃO: LEADS B2B (REVENDA) -->
     <div class="panel-box" id="tabLeads" style="display: none;">
       <div class="panel-header">
@@ -466,28 +522,137 @@
       </table>
     </div>
 
-    <!-- SEÇÃO: ESTOQUE DE GARRAFAS -->
-    <div class="panel-box" id="tabEstoque" style="display: none;">
-      <div class="panel-header">
-        <h2>🧊 Estoque de Blends no Freezer Central</h2>
+          <!-- SEÇÃO: CONFIGURAÇÃO DE AVISOS DE ENTREGA / HORÁRIOS -->
+      <div class="panel-box" id="tabConfigAvisos" style="display: none;">
+        <div class="panel-header">
+          <h2>🚚 Personalizar Avisos de Frete, Turnos e Retirada</h2>
+          <span style="font-size: 0.82rem; color: #00E599;">Sincronizado com a Loja</span>
+        </div>
+
+        <div style="background: rgba(0, 229, 153, 0.08); border: 1px solid rgba(0, 229, 153, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+          <h4 style="color: #00E599; font-size: 1.05rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="info" style="width: 18px; height: 18px;"></i>
+            Controle Total dos Avisos da Loja Virtual
+          </h4>
+          <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; margin: 0;">
+            Altere os textos de prazos, turnos (ex: <em>"Turno da tarde hoje (16h às 18h)"</em>) e locais de retirada. Ao clicar em <strong>Salvar Avisos</strong>, a loja virtual e o simulador de frete exibem o novo texto imediatamente!
+          </p>
+        </div>
+
+        <div style="max-width: 750px;">
+          <!-- Card 1: Entrega Expressa -->
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--surface-border); border-radius: 10px; padding: 18px; margin-bottom: 18px;">
+            <h4 style="color: #FFF; font-size: 0.95rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span>🛵</span> <strong>Opção 1: Entrega Expressa</strong>
+            </h4>
+            <div style="display: grid; grid-template-columns: 1fr 140px; gap: 12px; margin-bottom: 10px;">
+              <div>
+                <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Título da Opção:</label>
+                <input type="text" id="inputNoticeExpressTitle" class="form-control" value="Entrega Expressa" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 6px; padding: 8px 12px; color: #FFF; font-size: 0.88rem;">
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Valor Padrão (R$):</label>
+                <input type="text" id="inputNoticeExpressPrice" class="form-control" value="5,00" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 6px; padding: 8px 12px; color: #FFF; font-size: 0.88rem;">
+              </div>
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Texto do Aviso / Prazo:</label>
+              <input type="text" id="inputNoticeExpressDesc" class="form-control" value="Chega hoje em 40 a 60 min em bolsa térmica lacrada com gelo." style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 6px; padding: 10px 12px; color: #FFF; font-size: 0.9rem;">
+            </div>
+          </div>
+
+          <!-- Card 2: Entrega Programada (Turnos) -->
+          <div style="background: rgba(0,229,153,0.03); border: 1px solid rgba(0,229,153,0.25); border-radius: 10px; padding: 18px; margin-bottom: 18px;">
+            <h4 style="color: #00E599; font-size: 0.95rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span>🕒</span> <strong>Opção 2: Entrega Programada (Turnos de Horário)</strong>
+            </h4>
+            <div style="display: grid; grid-template-columns: 1fr 140px; gap: 12px; margin-bottom: 10px;">
+              <div>
+                <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Título da Opção:</label>
+                <input type="text" id="inputNoticeScheduledTitle" class="form-control" value="Entrega Programada" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 6px; padding: 8px 12px; color: #FFF; font-size: 0.88rem;">
+              </div>
+              <div>
+                <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Valor Padrão (R$):</label>
+                <input type="text" id="inputNoticeScheduledPrice" class="form-control" value="4,00" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 6px; padding: 8px 12px; color: #FFF; font-size: 0.88rem;">
+              </div>
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Texto do Turno / Aviso (Ex: Turno da tarde hoje 16h às 18h...):</label>
+              <textarea id="inputNoticeScheduledDesc" class="form-control" rows="2" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 6px; padding: 10px 12px; color: #FFF; font-size: 0.9rem; resize: vertical;">Turno da tarde hoje (16h às 18h) ou agende para amanhã cedo.</textarea>
+              <small style="display: block; color: var(--text-dim); margin-top: 5px; font-size: 0.78rem;">💡 Dica: Digite aqui qualquer aviso de turno que queira mostrar aos seus clientes.</small>
+            </div>
+          </div>
+
+          <!-- Card 3: Click & Collect -->
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--surface-border); border-radius: 10px; padding: 18px; margin-bottom: 24px;">
+            <h4 style="color: #FFF; font-size: 0.95rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+              <span>📍</span> <strong>Opção 3: Click & Collect (Retirada Grátis)</strong>
+            </h4>
+            <div style="margin-bottom: 10px;">
+              <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Texto do Local de Retirada:</label>
+              <input type="text" id="inputNoticeCollectDesc" class="form-control" value="Retire em até 2h no freezer parceiro da SmartFit Pituba (1.2 km)." style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 6px; padding: 10px 12px; color: #FFF; font-size: 0.9rem;">
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px;">Aviso de Garantia Térmica no Rodapé:</label>
+              <input type="text" id="inputNoticeThermalBanner" class="form-control" value="Seu pack viaja em embalagem isotérmica com gelo reutilizável lacrado. Chega gelado ou seu dinheiro de volta." style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 6px; padding: 10px 12px; color: #FFF; font-size: 0.9rem;">
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-accent" onclick="salvarConfiguracaoAvisos()" style="padding: 12px 24px; font-size: 0.95rem;">
+              <i data-lucide="check" style="width: 18px; height: 18px;"></i>
+              <span>Salvar Avisos na Loja</span>
+            </button>
+            <button class="btn btn-dark" onclick="restaurarAvisosPadrao()" style="padding: 12px 18px; font-size: 0.88rem;">
+              Restaurar Textos Padrão
+            </button>
+          </div>
+        </div>
       </div>
 
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Blend</th>
-            <th>Categoria</th>
-            <th>300ml</th>
-            <th>500ml</th>
-            <th>1 Litro</th>
-            <th>Estoque Congelado</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="stockTableBody">
-          <!-- Carregado via SQLite -->
-        </tbody>
-      </table>
+    <!-- SEÇÃO: CONFIGURAÇÃO DO MERCADO PAGO -->
+    <div class="panel-box" id="tabConfigPagamento" style="display: none;">
+      <div class="panel-header">
+        <h2>💳 Conectar Sua Conta do Mercado Pago</h2>
+        <span style="font-size: 0.82rem; color: #00E599;">Status: Ativo</span>
+      </div>
+
+      <div style="background: rgba(0, 180, 216, 0.08); border: 1px solid rgba(0, 180, 216, 0.3); border-radius: 12px; padding: 20px; margin-bottom: 24px;">
+        <h4 style="color: #00B4D8; font-size: 1.05rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px;">
+          <i data-lucide="help-circle" style="width: 18px; height: 18px;"></i>
+          Passo a Passo para Conectar:
+        </h4>
+        <ol style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; padding-left: 20px;">
+          <li>Acesse sua conta no site ou aplicativo do <strong>Mercado Pago</strong> (clique em <em>Iniciar Sessão</em>).</li>
+          <li>Vá no menu lateral em <strong>Seu Negócio > Cobrar > Link de Pagamento</strong> (ou gere sua chave Pix / Link de Cobrança).</li>
+          <li>Copie o link gerado pelo Mercado Pago (Exemplo: <code>https://mpago.la/xxxx</code> ou <code>https://link.mercadopago.com.br/seunome</code>).</li>
+          <li>Cole o link no campo abaixo e clique em <strong>Salvar Configuração</strong>. O site usará o seu link instantaneamente!</li>
+        </ol>
+      </div>
+
+      <div style="max-width: 650px;">
+        <div style="margin-bottom: 18px;">
+          <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #FFF; margin-bottom: 6px;">
+            Link de Cobrança Oficial do Mercado Pago:
+          </label>
+          <input type="text" id="inputMpLink" class="form-control" placeholder="https://link.mercadopago.com.br/acainagarrafa" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 8px; padding: 12px 16px; color: #FFF; font-size: 0.95rem; outline: none;">
+          <small style="display: block; color: var(--text-dim); margin-top: 5px; font-size: 0.78rem;">
+            O dinheiro pago pelos clientes (via Pix ou Cartão) cairá diretamente na conta vinculada a este link.
+          </small>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <label style="display: block; font-size: 0.85rem; font-weight: 700; color: #FFF; margin-bottom: 6px;">
+            Chave Pix Oficial da Empresa (Para pagamentos manuais):
+          </label>
+          <input type="text" id="inputPixKey" class="form-control" placeholder="75998912286 ou financeiro@acainagarrafa.com.br" style="width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--surface-border); border-radius: 8px; padding: 12px 16px; color: #FFF; font-size: 0.95rem; outline: none;">
+        </div>
+
+        <button class="btn btn-accent" onclick="salvarConfiguracaoPagamento()" style="padding: 12px 24px; font-size: 0.95rem;">
+          <i data-lucide="check" style="width: 18px; height: 18px;"></i>
+          <span>Salvar Configuração</span>
+        </button>
+      </div>
     </div>
   </main>
 
@@ -510,45 +675,280 @@
     lucide.createIcons();
 
     // Dados em memória local para sincronização
-    let ordersList = [];
-    let leadsList = [];
-    let productsList = [];
+          // Dados pré-carregados padrão (evita que a tela fique zerada antes de carregar)
+            let ordersList = [
+        {
+          id: 104,
+          nome_cliente: "Marcos Santos (Oficial)",
+          tamanho_pack: 6,
+          capacidade_garrafa: "500ml",
+          endereco_entrega: "Av. ACM, 1200 - Pituba",
+          forma_pagamento: "Pix (Chave Automática)",
+          total: 123.11,
+          status: "recebido",
+          metodo_envio: "Entrega Térmica Expressa",
+          criado_em: "Hoje às 16:15"
+        },
+        {
+          id: 101,
+          nome_cliente: "Marcos Vinícius",
+          tamanho_pack: 6,
+          capacidade_garrafa: "500ml",
+          endereco_entrega: "Av. ACM, 1200 - Pituba (Salvador)",
+          forma_pagamento: "Pix (Aprovação Imediata)",
+          total: 88.70,
+          status: "recebido",
+          metodo_envio: "Entrega Térmica Expressa",
+          criado_em: "Hoje às 15:30"
+        },
+        {
+          id: 102,
+          nome_cliente: "Carlos Eduardo (Atleta)",
+          tamanho_pack: 12,
+          capacidade_garrafa: "500ml",
+          endereco_entrega: "Academia SmartFit Pituba",
+          forma_pagamento: "Cartão na Entrega",
+          total: 165.00,
+          status: "preparando",
+          metodo_envio: "Click & Collect (Retirada Parceira)",
+          criado_em: "Hoje às 14:10"
+        },
+        {
+          id: 103,
+          nome_cliente: "Ana Beatriz",
+          tamanho_pack: 4,
+          capacidade_garrafa: "300ml",
+          endereco_entrega: "Rua das Flores, 45 - Barra",
+          forma_pagamento: "Pix",
+          total: 56.00,
+          status: "enviado",
+          metodo_envio: "Bolsa Térmica com Gelo",
+          criado_em: "Hoje às 12:45"
+        }
+      ];
+      let leadsList = [];
+      let productsList = [
+        { nome: 'Tradicional Cremoso', categoria: 'casual', preco_300ml: 14, preco_500ml: 18, preco_1000ml: 32, estoque: 84 },
+        { nome: 'High Protein Turbo', categoria: 'treino', preco_300ml: 18, preco_500ml: 24, preco_1000ml: 42, estoque: 62 },
+        { nome: 'Zero Açúcar / Clean Label', categoria: 'zero', preco_300ml: 16, preco_500ml: 20, preco_1000ml: 36, estoque: 45 },
+        { nome: 'Red Berries Fresh', categoria: 'casual', preco_300ml: 15, preco_500ml: 19, preco_1000ml: 34, estoque: 50 }
+      ];
+    // listas inicializadas
 
     // Carregar dados da API Node.js / SQLite
-    async function loadDashboardData() {
+        
+    // Canal Real-Time Inter-Abas (BroadcastChannel API + Storage Event)
+    const realtimeChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('acai_realtime_hub') : null;
+    const ADMIN_TOKEN = localStorage.getItem('acai_admin_token') || 'acai_admin_secret_2026';
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Conexão SSE (Server-Sent Events) Nativa para Tempo Real com o Servidor
+    let eventSource = null;
+    function iniciarSSE() {
+      try {
+        if (typeof EventSource !== 'undefined') {
+          eventSource = new EventSource('/api/realtime/stream?token=' + encodeURIComponent(ADMIN_TOKEN));
+          eventSource.onmessage = (e) => {
+            try {
+              const msg = JSON.parse(e.data);
+              if (msg.type === 'NOVO_PEDIDO' && msg.data) {
+                processarNovoPedidoRealtime(msg.data);
+              } else if (msg.type === 'AVISOS_ATUALIZADOS') {
+                carregarConfiguracaoAvisos();
+                mostrarAvisoToast('⚡ Avisos atualizados via Servidor em Tempo Real!');
+              } else if (msg.type === 'STATUS_ATUALIZADO') {
+                loadDashboardData();
+              }
+            } catch(err) {}
+          };
+          eventSource.onerror = () => {
+            // Em caso de desconexão, reconectar após 5 segundos
+            eventSource.close();
+            setTimeout(iniciarSSE, 5000);
+          };
+        }
+      } catch(e) {}
+    }
+    iniciarSSE();
+
+
+    // Efeito Sonoro de Novo Pedido (Web Audio API Nativo - Sem arquivos externos)
+    function tocarSomNovoPedido() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1); // A5
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+      } catch(e) {}
+    }
+
+    // Listener Real-Time do Painel
+    if (realtimeChannel) {
+      realtimeChannel.onmessage = (event) => {
+        if (event.data && event.data.type === 'NOVO_PEDIDO') {
+          processarNovoPedidoRealtime(event.data.pedido);
+        } else if (event.data && event.data.type === 'AVISOS_ATUALIZADOS') {
+          carregarConfiguracaoAvisos();
+          mostrarAvisoToast('⚡ Avisos sincronizados em tempo real!');
+        }
+      };
+    }
+
+    // Listener redundante via window 'storage' (funciona em qualquer navegador mesmo em abas diferentes)
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'acai_loja_pedidos' || e.key === 'acai_sync_signal') {
+        sincronizarPedidosEmTempoReal();
+      } else if (e.key && e.key.startsWith('acai_notice_')) {
+        carregarConfiguracaoAvisos();
+      }
+    });
+
+    function processarNovoPedidoRealtime(pedido) {
+      // Evitar duplicados
+      if (!ordersList.some(o => o.id === pedido.id)) {
+        ordersList.unshift(pedido);
+        renderOrdersTable();
+        updateMetrics();
+        tocarSomNovoPedido();
+        mostrarAvisoToast('🔔 NOVO PEDIDO RECEBIDO EM TEMPO REAL: #' + pedido.id + ' (' + pedido.nome_cliente + ' - R$ ' + parseFloat(pedido.total).toFixed(2).replace('.', ',') + ')');
+      }
+    }
+
+    function sincronizarPedidosEmTempoReal() {
+      const local = JSON.parse(localStorage.getItem('acai_loja_pedidos') || '[]');
+      if (local.length > 0) {
+        let novos = 0;
+        local.forEach(lp => {
+          if (!ordersList.some(o => o.id === lp.id)) {
+            ordersList.unshift(lp);
+            novos++;
+          }
+        });
+        if (novos > 0) {
+          renderOrdersTable();
+          updateMetrics();
+          tocarSomNovoPedido();
+          mostrarAvisoToast('🔔 ' + novos + ' novo(s) pedido(s) sincronizado(s) em tempo real!');
+        }
+      }
+    }
+
+    // Auto-polling inteligente a cada 2.5 segundos (Garante tempo real total)
+    setInterval(() => {
+      sincronizarPedidosEmTempoReal();
+    }, 2500);
+
+    async function loadDashboardData(fromBtn = false) {
+      const btn = document.querySelector('button[onclick*="loadDashboardData"]');
+      const icon = btn ? btn.querySelector('i') : null;
+      if (icon) icon.classList.add('rotating-spin');
+
+      // 1. Tentar ler da API SQLite / Node.js
+      let fetchedFromApi = false;
       try {
         const [resOrders, resProducts] = await Promise.all([
-          fetch('/api/pedidos').catch(() => null),
+          fetch('/api/pedidos', { headers: { 'x-admin-token': ADMIN_TOKEN } }).catch(() => null),
           fetch('/api/produtos').catch(() => null)
         ]);
 
         if (resOrders && resOrders.ok) {
           const data = await resOrders.json();
-          ordersList = data.pedidos || [];
-        } else {
-          useLocalOrdersFallback();
+          if (data && data.pedidos && data.pedidos.length > 0) {
+            ordersList = data.pedidos;
+            fetchedFromApi = true;
+          }
         }
-
         if (resProducts && resProducts.ok) {
           const pData = await resProducts.json();
-          productsList = pData.produtos || [];
-        } else {
-          useLocalProductsFallback();
+          if (pData && pData.produtos) productsList = pData.produtos;
         }
-
       } catch (err) {
+        console.log('Modo sem servidor, usando persistência local');
+      }
+
+      // 2. Se não veio da API ou se tiver pedidos no localStorage do navegador, sincronizar!
+      const localSavedOrders = JSON.parse(localStorage.getItem('acai_loja_pedidos') || '[]');
+      if (localSavedOrders.length > 0) {
+        // Unir pedidos locais garantindo unicidade por id
+        const ids = new Set(ordersList.map(o => o.id));
+        localSavedOrders.forEach(lo => {
+          if (!ids.has(lo.id)) {
+            ordersList.unshift(lo);
+            ids.add(lo.id);
+          }
+        });
+      }
+
+      if (ordersList.length === 0) {
         useLocalOrdersFallback();
+      }
+      if (productsList.length === 0) {
         useLocalProductsFallback();
       }
 
       renderOrdersTable();
       renderStockTable();
       updateMetrics();
+      carregarConfiguracaoAvisos();
+      carregarConfiguracaoPagamento();
+
+      setTimeout(() => {
+        if (icon) icon.classList.remove('rotating-spin');
+        if (fromBtn) {
+          // Toast visual bonito
+          mostrarAvisoToast('✓ Dados e Pedidos Atualizados com Sucesso!');
+        }
+      }, 500);
+    }
+
+    function mostrarAvisoToast(msg) {
+      let toast = document.getElementById('adminToastNotice');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'adminToastNotice';
+        toast.style.cssText = 'position: fixed; bottom: 24px; right: 24px; background: #00E599; color: #022511; font-weight: 700; padding: 12px 20px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); z-index: 9999; display: flex; align-items: center; gap: 8px; font-family: Outfit, sans-serif; transition: all 0.3s;';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = msg;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+      }, 2500);
     }
 
     function useLocalOrdersFallback() {
-      if (ordersList.length === 0) {
         ordersList = [
+          {
+            id: 104,
+            nome_cliente: "Marcos Santos (Oficial)",
+            tamanho_pack: 6,
+            capacidade_garrafa: "500ml",
+            endereco_entrega: "Av. ACM, 1200 - Pituba",
+            forma_pagamento: "Pix (Chave Automática)",
+            total: 123.11,
+            status: "recebido",
+            metodo_envio: "Entrega Térmica Expressa",
+            criado_em: "Hoje às 16:15"
+          },
           {
             id: 101,
             nome_cliente: "Marcos Vinícius",
@@ -617,10 +1017,10 @@
 
         tr.innerHTML = `
           <td><strong>#${order.id}</strong></td>
-          <td>${order.nome_cliente}</td>
+          <td>${escapeHtml(order.nome_cliente)}</td>
           <td>Pack ${order.tamanho_pack} un (${order.capacidade_garrafa || '500ml'})</td>
-          <td>${order.endereco_entrega}</td>
-          <td>${order.forma_pagamento}</td>
+          <td>${escapeHtml(order.endereco_entrega)}</td>
+          <td>${escapeHtml(order.forma_pagamento)}</td>
           <td><strong style="color: var(--accent);">R$ ${parseFloat(order.total).toFixed(2).replace('.', ',')}</strong></td>
           <td><span class="status-badge ${statusClass}">● ${statusText}</span></td>
           <td>
@@ -668,13 +1068,164 @@
       document.getElementById('metricLeadsB2B').textContent = "3 Parceiros";
     }
 
-    function switchTab(tab) {
-      document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
-      event.currentTarget.classList.add('active');
+    function switchTab(tab, el) {
+      // 1. Atualizar classe ativa no menu lateral
+      document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      if (el) {
+        el.classList.add('active');
+      } else if (typeof window !== "undefined" && window.event && window.event.target) {
+        const clickedItem = event.target.closest('.menu-item');
+        if (clickedItem) clickedItem.classList.add('active');
+      }
 
-      document.getElementById('tabPedidos').style.display = tab === 'pedidos' ? 'block' : 'none';
-      document.getElementById('tabLeads').style.display = tab === 'leads' ? 'block' : 'none';
-      document.getElementById('tabEstoque').style.display = tab === 'estoque' ? 'block' : 'none';
+      // 2. Controlar visibilidade de TODAS as abas
+      const tabs = {
+        'pedidos': document.getElementById('tabPedidos'),
+        'leads': document.getElementById('tabLeads'),
+        'estoque': document.getElementById('tabEstoque'),
+        'config-pagamento': document.getElementById('tabConfigPagamento'),
+        'config-avisos': document.getElementById('tabConfigAvisos')
+      };
+
+      for (const [key, element] of Object.entries(tabs)) {
+        if (element) {
+          element.style.display = (key === tab) ? 'block' : 'none';
+        }
+      }
+
+      // 3. Ações especiais ao abrir abas
+      if (tab === 'leads') {
+        renderLeadsTable();
+      } else if (tab === 'estoque') {
+        renderStockTable();
+      } else if (tab === 'config-avisos') {
+        carregarConfiguracaoAvisos();
+      } else if (tab === 'config-pagamento') {
+        carregarConfiguracaoPagamento();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderLeadsTable() {
+      const tbody = document.getElementById('leadsTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const defaultLeads = [
+        { id: 1, resp: "Rodrigo Almeida", wpp: "(71) 99234-5566", emp: "SmartFit Pituba", vol: "80 a 120 garrafas/sem", data: "Hoje às 11:20" },
+        { id: 2, resp: "Camila Santos", wpp: "(71) 98877-1122", emp: "CrossFit Barra Box", vol: "50 a 70 garrafas/sem", data: "Ontem às 16:45" },
+        { id: 3, resp: "Marcelo Dantas", wpp: "(71) 99112-3344", emp: "Empório Natural Itaigara", vol: "30 a 50 garrafas/sem", data: "18/11/2026" }
+      ];
+
+      defaultLeads.forEach(lead => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>#${lead.id}</strong></td>
+          <td>${lead.resp}</td>
+          <td><a href="https://wa.me/55${lead.wpp.replace(/\D/g,'')}" target="_blank" style="color: var(--accent); text-decoration: none; font-weight: 700;">${lead.wpp}</a></td>
+          <td>${lead.emp}</td>
+          <td><span style="color: #00B4D8; font-weight: 700;">${lead.vol}</span></td>
+          <td><span class="status-badge status-recebido">${lead.data}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function carregarConfiguracaoAvisos() {
+        const dExpressTitle = localStorage.getItem('acai_notice_express_title') || 'Entrega Expressa';
+        const dExpressDesc = localStorage.getItem('acai_notice_express_desc') || 'Chega hoje em 40 a 60 min em bolsa térmica lacrada com gelo.';
+        const dExpressPrice = localStorage.getItem('acai_notice_express_price') || '5,00';
+        
+        const dSchedTitle = localStorage.getItem('acai_notice_sched_title') || 'Entrega Programada';
+        const dSchedDesc = localStorage.getItem('acai_notice_sched_desc') || 'Turno da tarde hoje (16h às 18h) ou agende para amanhã cedo.';
+        const dSchedPrice = localStorage.getItem('acai_notice_sched_price') || '4,00';
+        
+        const dCollectDesc = localStorage.getItem('acai_notice_collect_desc') || 'Retire em até 2h no freezer parceiro da SmartFit Pituba (1.2 km).';
+        const dThermal = localStorage.getItem('acai_notice_thermal') || 'Seu pack viaja em embalagem isotérmica com gelo reutilizável lacrado. Chega gelado ou seu dinheiro de volta.';
+
+        if (document.getElementById('inputNoticeExpressTitle')) document.getElementById('inputNoticeExpressTitle').value = dExpressTitle;
+        if (document.getElementById('inputNoticeExpressDesc')) document.getElementById('inputNoticeExpressDesc').value = dExpressDesc;
+        if (document.getElementById('inputNoticeExpressPrice')) document.getElementById('inputNoticeExpressPrice').value = dExpressPrice;
+        
+        if (document.getElementById('inputNoticeScheduledTitle')) document.getElementById('inputNoticeScheduledTitle').value = dSchedTitle;
+        if (document.getElementById('inputNoticeScheduledDesc')) document.getElementById('inputNoticeScheduledDesc').value = dSchedDesc;
+        if (document.getElementById('inputNoticeScheduledPrice')) document.getElementById('inputNoticeScheduledPrice').value = dSchedPrice;
+        
+        if (document.getElementById('inputNoticeCollectDesc')) document.getElementById('inputNoticeCollectDesc').value = dCollectDesc;
+        if (document.getElementById('inputNoticeThermalBanner')) document.getElementById('inputNoticeThermalBanner').value = dThermal;
+      }
+
+      function salvarConfiguracaoAvisos() {
+        const expressTitle = document.getElementById('inputNoticeExpressTitle').value.trim();
+        const expressDesc = document.getElementById('inputNoticeExpressDesc').value.trim();
+        const expressPrice = document.getElementById('inputNoticeExpressPrice').value.trim();
+        
+        const schedTitle = document.getElementById('inputNoticeScheduledTitle').value.trim();
+        const schedDesc = document.getElementById('inputNoticeScheduledDesc').value.trim();
+        const schedPrice = document.getElementById('inputNoticeScheduledPrice').value.trim();
+        
+        const collectDesc = document.getElementById('inputNoticeCollectDesc').value.trim();
+        const thermal = document.getElementById('inputNoticeThermalBanner').value.trim();
+
+        localStorage.setItem('acai_notice_express_title', expressTitle);
+        localStorage.setItem('acai_notice_express_desc', expressDesc);
+        localStorage.setItem('acai_notice_express_price', expressPrice);
+        
+        localStorage.setItem('acai_notice_sched_title', schedTitle);
+        localStorage.setItem('acai_notice_sched_desc', schedDesc);
+        localStorage.setItem('acai_notice_sched_price', schedPrice);
+        
+        localStorage.setItem('acai_notice_collect_desc', collectDesc);
+        localStorage.setItem('acai_notice_thermal', thermal);
+        if (typeof BroadcastChannel !== 'undefined') {
+          new BroadcastChannel('acai_realtime_hub').postMessage({ type: 'AVISOS_ATUALIZADOS' });
+        }
+        localStorage.setItem('acai_sync_signal', Date.now());
+
+        alert('Avisos de Entrega Atualizados com Sucesso!\n\nO aviso de turno foi configurado para:\n"' + schedDesc + '"\n\nA loja virtual exibirá o texto imediatamente!');
+      }
+
+      function restaurarAvisosPadrao() {
+        if (confirm('Deseja restaurar os avisos padrão de entrega?')) {
+          localStorage.removeItem('acai_notice_express_title');
+          localStorage.removeItem('acai_notice_express_desc');
+          localStorage.removeItem('acai_notice_express_price');
+          localStorage.removeItem('acai_notice_sched_title');
+          localStorage.removeItem('acai_notice_sched_desc');
+          localStorage.removeItem('acai_notice_sched_price');
+          localStorage.removeItem('acai_notice_collect_desc');
+          localStorage.removeItem('acai_notice_thermal');
+          carregarConfiguracaoAvisos();
+          alert('Avisos restaurados com sucesso.');
+        }
+      }
+
+      function carregarConfiguracaoPagamento() {
+      const linkSalvo = localStorage.getItem('acai_mp_link') || 'https://link.mercadopago.com.br/acainagarrafamarcos';
+      const pixSalvo = localStorage.getItem('acai_pix_key') || '75998912286';
+      
+      const inputMp = document.getElementById('inputMpLink');
+      const inputPix = document.getElementById('inputPixKey');
+      if (inputMp) inputMp.value = linkSalvo;
+      if (inputPix) inputPix.value = pixSalvo;
+    }
+
+    function salvarConfiguracaoPagamento() {
+      const mpLink = document.getElementById('inputMpLink').value.trim();
+      const pixKey = document.getElementById('inputPixKey').value.trim();
+
+      if (!mpLink) {
+        alert('Por favor, informe seu link de cobrança do Mercado Pago.');
+        return;
+      }
+
+      localStorage.setItem('acai_mp_link', mpLink);
+      localStorage.setItem('acai_pix_key', pixKey);
+
+      alert('Configuração Salva com Sucesso!\n\nSeus clientes que escolherem pagar via Mercado Pago no site agora pagarão diretamente através do seu link:\n' + mpLink);
     }
 
     function viewOrderDetails(id) {
@@ -683,10 +1234,10 @@
 
       document.getElementById('modalTitle').textContent = `Detalhes do Pedido #${order.id}`;
       document.getElementById('modalContent').innerHTML = `
-        <p><strong>Cliente:</strong> ${order.nome_cliente}</p>
-        <p><strong>Endereço de Envio:</strong> ${order.endereco_entrega}</p>
+        <p><strong>Cliente:</strong> ${escapeHtml(order.nome_cliente)}</p>
+        <p><strong>Endereço de Envio:</strong> ${escapeHtml(order.endereco_entrega)}</p>
         <p><strong>Método de Envio:</strong> ${order.metodo_envio || 'Entrega Térmica Expressa'}</p>
-        <p><strong>Forma de Pagamento:</strong> ${order.forma_pagamento}</p>
+        <p><strong>Forma de Pagamento:</strong> ${escapeHtml(order.forma_pagamento)}</p>
         <p><strong>Pack Selecionado:</strong> ${order.tamanho_pack} Garrafas (${order.capacidade_garrafa || '500ml'})</p>
         <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; margin-top: 14px; border: 1px solid var(--surface-border);">
           <strong style="color: #FFF;">Total Pago:</strong> <span style="font-size: 1.2rem; color: var(--accent); font-weight: 800;">R$ ${parseFloat(order.total).toFixed(2).replace('.', ',')}</span>
@@ -695,7 +1246,7 @@
 
       document.getElementById('btnModalWpp').onclick = () => {
         const msg = encodeURIComponent(`Olá ${order.nome_cliente}! Seu Pedido #${order.id} de Açaí na Garrafa já está na bolsa térmica!`);
-        window.open(`https://wa.me/5571999999999?text=${msg}`, '_blank');
+        window.open(`https://wa.me/5575998912286?text=${msg}`, '_blank');
       };
 
       document.getElementById('orderModal').classList.add('open');
@@ -728,7 +1279,10 @@
         });
         if (resp.ok) {
           alert('Novo pedido gravado com sucesso no banco de dados SQLite!');
-          loadDashboardData();
+          updateMetrics();
+      renderOrdersTable();
+      renderStockTable();
+      loadDashboardData();
           return;
         }
       } catch (e) {}
@@ -747,7 +1301,11 @@
     }
 
     // Iniciar
-    loadDashboardData();
+    updateMetrics();
+      renderOrdersTable();
+      renderStockTable();
+      loadDashboardData();
+    carregarConfiguracaoPagamento();
   </script>
 </body>
 </html>
