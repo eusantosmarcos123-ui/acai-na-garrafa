@@ -1522,7 +1522,7 @@
     <div class="container nav-inner">
       <a href="#" class="nav-brand">
         <div class="brand-logo-wrap">
-          <img src="logo-premium-nova.jpg" alt="Logo Açaí na Garrafa" class="brand-logo-img">
+          <img src="logo-premium-nova.jpg" alt="Logo Açaí na Garrafa" class="brand-logo-img" onerror="this.onerror=null; this.src='logo-simbolo-minimalista.svg';">
           <span class="brand-status-dot" title="Cadeia fria ativa -4°C"></span>
         </div>
         <div class="brand-title-group">
@@ -2180,19 +2180,8 @@
         <p style="color: var(--text-muted); font-size: 0.88rem;">Informe seu CEP ou bairro para consultar os prazos e selecionar o método de envio para o checkout.</p>
       </div>
 
-      <!-- Campo de Busca e Botões de Localização em Tempo Real -->
-      <div style="display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap;">
-        <input type="text" class="form-control" id="cepInput" placeholder="Digite seu CEP ou Bairro (Ex: Cajueiro, Pituba, Barra, Ondina...)" value="Cajueiro" style="flex: 1; min-width: 240px; margin-bottom: 0;">
-        <button class="btn-primary" onclick="calculateShipping()" style="padding: 12px 22px; font-size: 0.9rem;">
-          <i data-lucide="search" style="width: 16px; height: 16px;"></i> Calcular
-        </button>
-        <button class="btn-secondary" onclick="useCurrentLocation()" style="padding: 12px 18px; font-size: 0.85rem; background: rgba(0, 229, 153, 0.12); border: 1px solid var(--accent); color: var(--accent); font-weight: 700;" title="Localizar via GPS Google Maps">
-          <i data-lucide="crosshair" style="width: 16px; height: 16px; color: var(--accent);"></i> GPS em Tempo Real
-        </button>
-      </div>
-
       <!-- GOOGLE MAPS INTERATIVO EM TEMPO REAL -->
-      <div id="mapWrapper" style="margin-bottom: 18px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--surface-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: #0e0212;">
+      <div id="mapWrapper" style="margin-bottom: 20px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--surface-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: #0e0212;">
         <div style="background: rgba(255,255,255,0.03); padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.82rem;">
           <div style="display: flex; align-items: center; gap: 8px;">
             <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #00E599; box-shadow: 0 0 10px #00E599; animation: pulseGlow 1.5s infinite;"></span>
@@ -2205,13 +2194,20 @@
         </div>
       </div>
       
-        <input type="text" class="form-control" id="cepInput" placeholder="Digite seu CEP ou Bairro (Ex: 41810-000 ou Pituba)" value="41810-000" style="flex: 1; min-width: 240px; margin-bottom: 0;">
-        <button class="btn-primary" onclick="calculateShipping()" style="padding: 12px 22px; font-size: 0.9rem;">
-          <i data-lucide="search" style="width: 16px; height: 16px;"></i> Calcular
-        </button>
-        <button class="btn-secondary" onclick="useCurrentLocation()" style="padding: 12px 18px; font-size: 0.85rem;" title="Usar Localização Atual">
-          <i data-lucide="map-pin" style="width: 16px; height: 16px; color: var(--accent);"></i> Minha Localização
-        </button>
+      <!-- Campo de Busca de CEP / Bairro Uniforme e com Espaçamento Adequado -->
+      <div style="margin: 20px 0 28px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--surface-border); border-radius: var(--radius-md); padding: 16px;">
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+          <div style="position: relative; flex: 1; min-width: 240px;">
+            <input type="text" class="form-control" id="cepInput" placeholder="Digite seu CEP ou Bairro (Ex: 41810-000 ou Pituba)" value="41810-000" style="width: 100%; height: 46px; margin-bottom: 0; padding: 0 16px 0 42px; border-radius: 8px; font-size: 0.92rem;">
+            <i data-lucide="map-pin" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--accent);"></i>
+          </div>
+          <button class="btn-primary" onclick="calculateShipping()" style="height: 46px; padding: 0 24px; font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; cursor: pointer; white-space: nowrap;">
+            <i data-lucide="search" style="width: 16px; height: 16px;"></i> Calcular
+          </button>
+          <button class="btn-secondary" onclick="useCurrentLocation()" style="height: 46px; padding: 0 20px; font-size: 0.85rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; cursor: pointer; white-space: nowrap;" title="Usar Localização Atual">
+            <i data-lucide="crosshair" style="width: 16px; height: 16px; color: var(--accent);"></i> Minha Localização
+          </button>
+        </div>
       </div>
 
       <!-- Resposta Visual Instantânea em 3 Níveis -->
