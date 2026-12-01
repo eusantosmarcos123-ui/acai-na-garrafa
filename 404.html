@@ -8,28 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest">
-    // Mobile Navigation Drawer Toggle
-    const navToggle = document.getElementById('mobileNavToggle');
-    const navMenu = document.getElementById('mobileDropdownMenu');
-    if (navToggle && navMenu) {
-      navToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        navMenu.classList.toggle('active');
-        if (window.lucide) lucide.createIcons();
-      });
-      document.addEventListener('click', (e) => {
-        if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
-          navMenu.classList.remove('active');
-        }
-      });
-      navMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          navMenu.classList.remove('active');
-        });
-      });
-    }
-  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
       --primary: #4A0E4E;
@@ -3367,6 +3346,34 @@ Gostaria de receber a Tabela de Preços de Atacado e informações sobre o freez
         });
       }
     });
+
+    // Mobile Navigation Drawer Toggle
+    (function initMobileNav() {
+      const navToggle = document.getElementById('mobileNavToggle');
+      const navMenu = document.getElementById('mobileDropdownMenu');
+      if (!navToggle || !navMenu) return;
+
+      navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navMenu.classList.toggle('active');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
+          navMenu.classList.remove('active');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
   </script>
 </body>
 </html>
