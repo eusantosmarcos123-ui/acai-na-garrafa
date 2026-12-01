@@ -2211,34 +2211,40 @@
       </div>
 
       <!-- Resposta Visual Instantânea em 3 Níveis -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;" id="shippingCardsGrid">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px;" id="shippingCardsGrid">
         <!-- Opção 1: Entrega Expressa -->
-        <div id="shipOpt-express" class="shipping-card-choice active" onclick="selectDeliveryMethod('express', 5.00, 'Entrega Térmica Expressa (40-60 min)', this)" style="border: 2px solid var(--accent); background: rgba(0,229,153,0.08); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: all 0.2s;">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-            <h5 style="font-size: 0.95rem; font-weight: 700;" id="shipNoticeExpressTitle">🛵 Entrega Expressa</h5>
-            <span style="font-weight: 800; color: var(--accent);" id="priceDisplayExpress">R$ 5,00</span>
+        <div id="shipOpt-express" class="shipping-card-choice active" onclick="selectDeliveryMethod('express', 5.00, 'Entrega Térmica Expressa (40-60 min)', this)" style="border: 2px solid var(--accent); background: rgba(0,229,153,0.08); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <h5 style="font-size: 0.86rem; font-weight: 700; margin: 0; line-height: 1.25;" id="shipNoticeExpressTitle">🛵 Entrega Expressa</h5>
+              <span style="font-size: 0.9rem; font-weight: 800; color: var(--accent); white-space: nowrap; flex-shrink: 0;" id="priceDisplayExpress">R$ 5,00</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;" id="shipNoticeExpressDesc">Chega hoje em <strong>40 a 60 min</strong> em bolsa térmica lacrada com gelo.</p>
           </div>
-          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;" id="shipNoticeExpressDesc">Chega hoje em <strong>40 a 60 min</strong> em bolsa térmica lacrada com gelo.</p>
           <span style="font-size: 0.72rem; color: #7df0bd; font-weight: 600;">✓ Selecionado para o Checkout</span>
         </div>
 
         <!-- Opção 2: Entrega Programada / Turnos Fixos -->
-        <div id="shipOpt-scheduled" class="shipping-card-choice" onclick="selectDeliveryMethod('scheduled', 4.00, 'Entrega Programada', this)" style="border: 1px solid var(--surface-border); background: rgba(255,255,255,0.02); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: all 0.2s;">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-            <h5 style="font-size: 0.95rem; font-weight: 700;" id="shipNoticeScheduledTitle">🕒 Entrega Programada</h5>
-            <span style="font-weight: 800; color: var(--accent);" id="priceDisplayScheduled">R$ 4,00</span>
+        <div id="shipOpt-scheduled" class="shipping-card-choice" onclick="selectDeliveryMethod('scheduled', 4.00, 'Entrega Programada', this)" style="border: 1px solid var(--surface-border); background: rgba(255,255,255,0.02); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <h5 style="font-size: 0.86rem; font-weight: 700; margin: 0; line-height: 1.25;" id="shipNoticeScheduledTitle">🕒 Entrega Programada</h5>
+              <span style="font-size: 0.9rem; font-weight: 800; color: var(--accent); white-space: nowrap; flex-shrink: 0;" id="priceDisplayScheduled">R$ 4,00</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;" id="shipNoticeScheduledDesc">Turno da tarde hoje (<strong>16h às 18h</strong>) ou agende para amanhã cedo.</p>
           </div>
-          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;" id="shipNoticeScheduledDesc">Turno da tarde hoje (<strong>16h às 18h</strong>) ou agende para amanhã cedo.</p>
           <span style="font-size: 0.72rem; color: var(--text-dim);">Clique para escolher este turno</span>
         </div>
 
         <!-- Opção 3: Click & Collect (Pontos de Coleta Gratuitos) -->
-        <div id="shipOpt-collect" class="shipping-card-choice" onclick="selectDeliveryMethod('collect', 0.00, 'Click & Collect (Freezer Parceiro)', this)" style="border: 1px solid var(--surface-border); background: rgba(255,255,255,0.02); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: all 0.2s;">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
-            <h5 style="font-size: 0.95rem; font-weight: 700;">📍 Click & Collect</h5>
-            <span style="font-weight: 800; color: #00E599;">GRÁTIS</span>
+        <div id="shipOpt-collect" class="shipping-card-choice" onclick="selectDeliveryMethod('collect', 0.00, 'Click & Collect (Freezer Parceiro)', this)" style="border: 1px solid var(--surface-border); background: rgba(255,255,255,0.02); border-radius: var(--radius-md); padding: 16px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px;">
+              <h5 style="font-size: 0.86rem; font-weight: 700; margin: 0; line-height: 1.25;">📍 Click & Collect</h5>
+              <span style="font-size: 0.9rem; font-weight: 800; color: #00E599; white-space: nowrap; flex-shrink: 0;">GRÁTIS</span>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;" id="shipNoticeCollectDesc">Retire em até 2h no freezer parceiro da <strong>SmartFit Pituba</strong> (1.2 km).</p>
           </div>
-          <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;" id="shipNoticeCollectDesc">Retire em até 2h no freezer parceiro da <strong>SmartFit Pituba</strong> (1.2 km).</p>
           <span style="font-size: 0.72rem; color: var(--text-dim);">Economia de frete</span>
         </div>
       </div>
