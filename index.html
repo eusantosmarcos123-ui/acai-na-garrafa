@@ -2212,7 +2212,7 @@
             </div>
             <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;" id="shipNoticeScheduledDesc">Turno da tarde hoje (<strong>16h às 18h</strong>) ou agende para amanhã cedo.</p>
           </div>
-          <span style="font-size: 0.72rem; color: var(--text-dim);">Clique para escolher este turno</span>
+          <span id="shipStatusScheduled" style="font-size: 0.72rem; color: var(--text-dim);">Clique para escolher este turno</span>
         </div>
 
         <!-- Opção 3: Click & Collect (Pontos de Coleta Gratuitos) -->
@@ -2225,6 +2225,26 @@
             <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;" id="shipNoticeCollectDesc">Retire em até 2h no freezer parceiro da <strong>SmartFit Pituba</strong> (1.2 km).</p>
           </div>
           <span style="font-size: 0.72rem; color: var(--text-dim);">Economia de frete</span>
+        </div>
+      </div>
+
+      <!-- Seletor de Dia e Horário para Entrega Programada (Simulador) -->
+      <div id="simScheduledPanel" style="display: none; margin-top: 16px; padding: 16px; background: rgba(0, 229, 153, 0.06); border: 1px solid rgba(0, 229, 153, 0.35); border-radius: var(--radius-md);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+          <strong style="font-size: 0.9rem; color: var(--accent);">🕒 Escolha o Dia e Turno da Sua Entrega</strong>
+          <span id="simScheduledSummary" style="font-size: 0.78rem; color: #7df0bd; font-weight: 600;"></span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+          <button type="button" class="btn-secondary sim-day-btn" data-day="today" onclick="setScheduledDayQuick(0, 'sim')" style="height: 42px; padding: 0 16px; font-size: 0.82rem; border-radius: 8px; cursor: pointer;">Hoje</button>
+          <button type="button" class="btn-secondary sim-day-btn" data-day="tomorrow" onclick="setScheduledDayQuick(1, 'sim')" style="height: 42px; padding: 0 16px; font-size: 0.82rem; border-radius: 8px; cursor: pointer;">Amanhã cedo</button>
+          <input type="date" id="simScheduledDate" class="form-control" onchange="onScheduledInputsChange('sim')" style="width: auto; min-width: 155px; height: 42px; margin-bottom: 0; padding: 0 12px; border-radius: 8px; font-size: 0.85rem;">
+          <select id="simScheduledShift" class="form-control" onchange="onScheduledInputsChange('sim')" style="flex: 1; min-width: 200px; height: 42px; margin-bottom: 0; padding: 0 12px; border-radius: 8px; font-size: 0.85rem;">
+            <option value="Manhã Cedo (08h às 11h)">🌅 Manhã Cedo (08h às 11h)</option>
+            <option value="Almoço (11h às 14h)">☀️ Almoço (11h às 14h)</option>
+            <option value="Tarde (14h às 16h)">🌤️ Tarde (14h às 16h)</option>
+            <option value="Fim de Tarde (16h às 18h)" selected>🌆 Fim de Tarde (16h às 18h)</option>
+            <option value="Noite (18h às 20h)">🌙 Noite (18h às 20h)</option>
+          </select>
         </div>
       </div>
 
@@ -2335,9 +2355,34 @@
         <label>Método de Envio / Rota:</label>
         <select class="form-control" id="custShippingMethod" onchange="onShippingMethodChange()">
           <option value="express">🛵 Entrega Térmica Expressa (40-60 min) - R$ 5,00</option>
-          <option value="scheduled">🕒 Entrega Programada (Turno Tarde: 16h às 18h) - R$ 4,00</option>
+          <option value="scheduled">🕒 Entrega Programada (Escolher Dia e Horário) - R$ 4,00</option>
           <option value="collect">📍 Retirada Click & Collect (Freezer SmartFit Pituba) - GRÁTIS</option>
         </select>
+      </div>
+
+      <!-- Campo Dinâmico: Agendamento de Dia e Horário -->
+      <div class="form-group" id="scheduledSlotContainer" style="display: none; background: rgba(0, 229, 153, 0.08); border: 1px solid rgba(0, 229, 153, 0.35); border-radius: var(--radius-sm); padding: 12px;">
+        <label style="color: var(--accent); font-weight: 700; margin-bottom: 8px; display: block;">🕒 Agendar Dia e Horário de Entrega:</label>
+        <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-secondary modal-day-btn" data-day="today" onclick="setScheduledDayQuick(0, 'modal')" style="padding: 6px 12px; font-size: 0.78rem; border-radius: 6px; cursor: pointer;">Hoje</button>
+          <button type="button" class="btn-secondary modal-day-btn" data-day="tomorrow" onclick="setScheduledDayQuick(1, 'modal')" style="padding: 6px 12px; font-size: 0.78rem; border-radius: 6px; cursor: pointer;">Amanhã cedo</button>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px;">
+          <div>
+            <label style="font-size: 0.75rem; color: var(--text-muted);">Data:</label>
+            <input type="date" class="form-control" id="custScheduledDate" onchange="onScheduledInputsChange('modal')" style="padding: 8px 10px; font-size: 0.85rem; margin-bottom: 0;">
+          </div>
+          <div>
+            <label style="font-size: 0.75rem; color: var(--text-muted);">Turno / Horário:</label>
+            <select class="form-control" id="custScheduledShift" onchange="onScheduledInputsChange('modal')" style="padding: 8px 10px; font-size: 0.85rem; margin-bottom: 0;">
+              <option value="Manhã Cedo (08h às 11h)">🌅 Manhã Cedo (08h às 11h)</option>
+              <option value="Almoço (11h às 14h)">☀️ Almoço (11h às 14h)</option>
+              <option value="Tarde (14h às 16h)">🌤️ Tarde (14h às 16h)</option>
+              <option value="Fim de Tarde (16h às 18h)" selected>🌆 Fim de Tarde (16h às 18h)</option>
+              <option value="Noite (18h às 20h)">🌙 Noite (18h às 20h)</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <div class="form-group">
@@ -2600,7 +2645,9 @@
       },
       shippingCost: 2.50, // Com 6 garrafas ganha 50% de desconto no frete padrão de R$ 5,00
       shippingMethodLabel: 'Entrega Térmica Expressa (40-60 min)',
-      shippingType: 'express'
+      shippingType: 'express',
+      scheduledDate: '',
+      scheduledShift: 'Fim de Tarde (16h às 18h)'
     };
 
     // Fórmulas Clean Label para o Modal
@@ -2855,6 +2902,11 @@
       if (savedName) document.getElementById('custName').value = savedName;
       if (savedAddress) document.getElementById('custAddress').value = savedAddress;
 
+      if (state.shippingType === 'scheduled') {
+        updateScheduledInputsAndLabel();
+      } else {
+        syncScheduledSlotVisibility();
+      }
       onPaymentChange();
       updateOrderPreview();
       document.getElementById('checkoutModal').classList.add('open');
@@ -2903,6 +2955,107 @@
       if (elThermal && thermalBanner) elThermal.innerHTML = '<strong>Garantia de Entrega Térmica:</strong> ' + thermalBanner;
     }
 
+    function getLocalDateISO(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function formatScheduledDateLabel(isoDate) {
+      if (!isoDate) return 'Hoje';
+      const todayISO = getLocalDateISO(0);
+      const tomorrowISO = getLocalDateISO(1);
+      const parts = isoDate.split('-');
+      const brDate = parts.length === 3 ? `${parts[2]}/${parts[1]}` : isoDate;
+      if (isoDate === todayISO) return `Hoje (${brDate})`;
+      if (isoDate === tomorrowISO) return `Amanhã (${brDate})`;
+      return brDate;
+    }
+
+    function syncScheduledSlotVisibility() {
+      const simPanel = document.getElementById('simScheduledPanel');
+      const modalContainer = document.getElementById('scheduledSlotContainer');
+      const isScheduled = state.shippingType === 'scheduled';
+      if (simPanel) simPanel.style.display = isScheduled ? 'block' : 'none';
+      if (modalContainer) modalContainer.style.display = isScheduled ? 'block' : 'none';
+
+      const statusSched = document.getElementById('shipStatusScheduled');
+      if (statusSched) {
+        if (isScheduled) {
+          const dateLabel = formatScheduledDateLabel(state.scheduledDate || getLocalDateISO(0));
+          statusSched.textContent = `✓ Agendado: ${dateLabel} • ${state.scheduledShift}`;
+          statusSched.style.color = '#7df0bd';
+          statusSched.style.fontWeight = '600';
+        } else {
+          statusSched.textContent = 'Clique para escolher este turno';
+          statusSched.style.color = 'var(--text-dim)';
+          statusSched.style.fontWeight = '400';
+        }
+      }
+    }
+
+    function updateScheduledInputsAndLabel() {
+      const todayISO = getLocalDateISO(0);
+      if (!state.scheduledDate) state.scheduledDate = todayISO;
+
+      const simDate = document.getElementById('simScheduledDate');
+      const modalDate = document.getElementById('custScheduledDate');
+      const simShift = document.getElementById('simScheduledShift');
+      const modalShift = document.getElementById('custScheduledShift');
+
+      [simDate, modalDate].forEach(el => {
+        if (el) {
+          el.min = todayISO;
+          el.value = state.scheduledDate;
+        }
+      });
+      [simShift, modalShift].forEach(el => {
+        if (el) el.value = state.scheduledShift;
+      });
+
+      const tomorrowISO = getLocalDateISO(1);
+      document.querySelectorAll('.sim-day-btn, .modal-day-btn').forEach(btn => {
+        const isTodayBtn = btn.dataset.day === 'today';
+        const isActive = (isTodayBtn && state.scheduledDate === todayISO) || (!isTodayBtn && state.scheduledDate === tomorrowISO);
+        btn.style.border = isActive ? '1px solid var(--accent)' : '1px solid var(--surface-border)';
+        btn.style.background = isActive ? 'rgba(0, 229, 153, 0.16)' : 'rgba(255, 255, 255, 0.05)';
+        btn.style.color = isActive ? 'var(--accent)' : '#FFF';
+      });
+
+      const dateLabel = formatScheduledDateLabel(state.scheduledDate);
+      const formattedLabel = `Entrega Programada (${dateLabel} • ${state.scheduledShift})`;
+
+      const simSummary = document.getElementById('simScheduledSummary');
+      if (simSummary) simSummary.textContent = `📅 Marcado: ${dateLabel} • ${state.scheduledShift}`;
+
+      if (state.shippingType === 'scheduled') {
+        state.shippingMethodLabel = formattedLabel;
+      }
+      syncScheduledSlotVisibility();
+      updateOrderPreview();
+    }
+
+    function setScheduledDayQuick(offsetDays, source) {
+      state.scheduledDate = getLocalDateISO(offsetDays);
+      if (offsetDays === 1) {
+        state.scheduledShift = 'Manhã Cedo (08h às 11h)';
+      } else if (offsetDays === 0) {
+        state.scheduledShift = 'Fim de Tarde (16h às 18h)';
+      }
+      updateScheduledInputsAndLabel();
+    }
+
+    function onScheduledInputsChange(source) {
+      const dateEl = document.getElementById(source === 'modal' ? 'custScheduledDate' : 'simScheduledDate');
+      const shiftEl = document.getElementById(source === 'modal' ? 'custScheduledShift' : 'simScheduledShift');
+      if (dateEl && dateEl.value) state.scheduledDate = dateEl.value;
+      if (shiftEl && shiftEl.value) state.scheduledShift = shiftEl.value;
+      updateScheduledInputsAndLabel();
+    }
+
     function selectDeliveryMethod(type, baseCost, label, cardElement) {
       document.querySelectorAll('.shipping-card-choice').forEach(c => {
         c.style.border = '1px solid var(--surface-border)';
@@ -2934,7 +3087,12 @@
       const select = document.getElementById('custShippingMethod');
       if (select) select.value = type;
 
-      updateOrderPreview();
+      if (type === 'scheduled') {
+        updateScheduledInputsAndLabel();
+      } else {
+        syncScheduledSlotVisibility();
+        updateOrderPreview();
+      }
     }
 
     function onShippingMethodChange() {
@@ -2943,7 +3101,8 @@
       if (val === 'express') {
         selectDeliveryMethod('express', 5.00, 'Entrega Térmica Expressa (40-60 min)', document.getElementById('shipOpt-express'));
       } else if (val === 'scheduled') {
-        selectDeliveryMethod('scheduled', 4.00, 'Entrega Programada (Turno Tarde: 16h às 18h)', document.getElementById('shipOpt-scheduled'));
+        const dateLabel = formatScheduledDateLabel(state.scheduledDate || getLocalDateISO(0));
+        selectDeliveryMethod('scheduled', 4.00, `Entrega Programada (${dateLabel} • ${state.scheduledShift})`, document.getElementById('shipOpt-scheduled'));
       } else {
         selectDeliveryMethod('collect', 0.00, 'Retirada Click & Collect (Freezer SmartFit Pituba)', document.getElementById('shipOpt-collect'));
       }
